@@ -109,5 +109,19 @@ export const API_ENDPOINTS = {
     PERMISSIONS: `${API_BASE_URL}/api/helpers/permissions`,
     ROLE_PERMISSIONS: `${API_BASE_URL}/api/helpers/role-permissions`,
   },
+
+  // 11. Work-Sphere Document Generator Module (/api/documents)
+  // Connects exclusively to WS-* codes in standalone Document-generator
+  DOCUMENTS: {
+    BASE: `${API_BASE_URL}/api/documents`,
+    TEMPLATES: `${API_BASE_URL}/api/documents/templates`,
+    ALL: `${API_BASE_URL}/api/documents/all`,
+    PREVIEW: `${API_BASE_URL}/api/documents/preview`,
+    GENERATE: `${API_BASE_URL}/api/documents/generate`,
+    DOWNLOAD: (documentCode: string) =>
+      `${API_BASE_URL}/api/documents/download/${encodeURIComponent(documentCode)}`,
+    DELETE: (documentCode: string) =>
+      `${API_BASE_URL}/api/documents/${encodeURIComponent(documentCode)}`,
+  },
 } as const;
 

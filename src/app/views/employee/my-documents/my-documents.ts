@@ -1,8 +1,10 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
 import { WorkspaceService } from '../../../core/services/workspace.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { DocumentGeneratorService } from '../../../core/services/document-generator.service';
 import { EmployeeDocument } from '../../../core/models/workspace.interface';
 import { LetterDocument } from '../../../library/shared/components/letter-document/letter-document';
 
@@ -18,10 +20,12 @@ export type { EmployeeDocument };
 export class MyDocuments implements OnInit {
   private workspaceService = inject(WorkspaceService);
   private authService = inject(AuthService);
+  private documentGeneratorService = inject(DocumentGeneratorService);
 
   categoryFilter: string = 'ALL';
   isDownloading: boolean = false;
   downloadSuccessMessage: string = '';
+  downloadErrorMessage: string = '';
 
   categories: { key: string; label: string }[] = [
     { key: 'ALL', label: 'All Documents' },
@@ -43,7 +47,7 @@ export class MyDocuments implements OnInit {
         category: (d.category as EmployeeDocument['category']) || 'Employment',
         categoryLabel: d.categoryLabel || `${d.category} Document`,
         issueDate: d.issueDate || '',
-        fileSize: d.fileSize || '1.2 MB',
+        fileSize: d.fileSize || 'PDF',
         fileFormat: 'PDF',
         badge: d.badge || 'Verified',
         badgeType: d.badgeType || 'emerald',
@@ -69,19 +73,29 @@ export class MyDocuments implements OnInit {
   }
 
   downloadDocument(doc: EmployeeDocument): void {
+    if (this.isDownloading) return;
     this.isDownloading = true;
     this.downloadSuccessMessage = '';
+    this.downloadErrorMessage = '';
 
-    setTimeout(() => {
-      this.isDownloading = false;
-      this.downloadSuccessMessage = `${doc.title} (${doc.fileFormat}) downloaded successfully!`;
-
-      setTimeout(() => {
-        if (this.downloadSuccessMessage) {
-          this.downloadSuccessMessage = '';
-        }
-      }, 4000);
-    }, 600);
+    this.documentGeneratorService
+      .downloadDocumentBlob$(doc.id)
+      .pipe(finalize(() => (this.isDownloading = false)))
+      .subscribe({
+        next: (blob) => {
+          const safeTitle = (doc.title || doc.id).replace(/[^a-zA-Z0-9-_ ]/g, '').trim().replace(/\s+/g, '_');
+          this.documentGeneratorService.triggerBrowserDownload(blob, `${doc.id}_${safeTitle}.pdf`);
+          this.downloadSuccessMessage = `${doc.title} (${doc.id}.pdf) downloaded successfully!`;
+          setTimeout(() => {
+            if (this.downloadSuccessMessage) {
+              this.downloadSuccessMessage = '';
+            }
+          }, 4500);
+        },
+        error: () => {
+          this.downloadErrorMessage = `Could not download ${doc.title}. Please try again.`;
+        },
+      });
   }
 
   clearFilters(): void {

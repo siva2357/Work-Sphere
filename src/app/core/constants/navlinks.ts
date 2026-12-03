@@ -41,6 +41,15 @@ export const NAV_LINKS: NavLink[] = [
     allowedRoleCodes: ['EMP_HR_ADMIN', 'EMP_HR_EXECUTIVE', 'EMP_PAYROLL_ADMIN', 'EMP_DEPT_MANAGER', 'EMP_ORG_ADMIN', 'EMP_SUPER_ADMIN']
   },
   {
+    label: 'Document Generator',
+    path: '/document-generator',
+    icon: 'bi bi-file-earmark-pdf',
+    roles: ['hr'],
+    module: 'Documents',
+    section: 'HR Operations',
+    allowedRoleCodes: ['EMP_HR_ADMIN', 'EMP_HR_EXECUTIVE', 'EMP_PAYROLL_ADMIN', 'EMP_DEPT_MANAGER', 'EMP_ORG_ADMIN', 'EMP_SUPER_ADMIN']
+  },
+  {
     label: 'Announcements',
     path: '/announcements',
     icon: 'bi bi-megaphone',
