@@ -3,9 +3,21 @@
  * Base Backend URL: http://localhost:5000
  */
 export const API_BASE_URL = 'http://localhost:5000';
+export const AI_INTELLIGENCE_BASE_URL = 'http://127.0.0.1:8000';
 
 export const API_ENDPOINTS = {
   HEALTH: `${API_BASE_URL}/api/health`,
+
+  // 0. AI-Intelligence Service (Local ONNX Face Recognition & Liveness — FastAPI :8000)
+  AI_FACE_RECOGNITION: {
+    HEALTH: `${AI_INTELLIGENCE_BASE_URL}/api/v1/health`,
+    ENROLL: `${AI_INTELLIGENCE_BASE_URL}/api/v1/face-recognition/enroll`,
+    VERIFY: `${AI_INTELLIGENCE_BASE_URL}/api/v1/face-recognition/verify`,
+    IDENTIFY: `${AI_INTELLIGENCE_BASE_URL}/api/v1/face-recognition/identify`,
+    PERSONS: `${AI_INTELLIGENCE_BASE_URL}/api/v1/face-recognition/persons`,
+    DELETE_PERSON: (personId: string) =>
+      `${AI_INTELLIGENCE_BASE_URL}/api/v1/face-recognition/persons/${encodeURIComponent(personId)}`,
+  },
 
   // 1. Authentication & Current Session (/api/auth)
   AUTH: {
