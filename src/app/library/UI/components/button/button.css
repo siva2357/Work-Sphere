@@ -1,0 +1,377 @@
+:host {
+  display: inline-block;
+}
+
+:host(.w-100) {
+  display: block;
+  width: 100%;
+}
+
+/* ====================================================================
+   WORK-SPHERE UNIFIED BUTTON SYSTEM
+===================================================================== */
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.18s ease-in-out;
+  outline: none;
+  white-space: nowrap;
+  position: relative;
+  text-decoration: none;
+  gap: 0.45rem;
+  line-height: 1.25;
+}
+
+/* Sizes */
+.ws-btn-xs {
+  height: 28px;
+  padding: 0 0.65rem;
+  font-size: 0.75rem;
+  border-radius: 0.375rem;
+  gap: 0.3rem;
+}
+
+.ws-btn-sm {
+  height: 34px;
+  padding: 0 0.85rem;
+  font-size: 0.8125rem;
+  border-radius: 0.45rem;
+}
+
+.ws-btn-md {
+  height: 40px;
+  padding: 0 1.1rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+}
+
+.ws-btn-lg {
+  height: 46px;
+  padding: 0 1.4rem;
+  font-size: 0.95rem;
+  border-radius: 0.6rem;
+}
+
+.ws-btn-xl {
+  height: 52px;
+  padding: 0 1.75rem;
+  font-size: 1.05rem;
+  border-radius: 0.65rem;
+}
+
+/* Icon-Only Aspect Ratio */
+.ws-btn.ws-btn-icon-only {
+  padding: 0;
+  justify-content: center;
+}
+.ws-btn-icon-only.ws-btn-xs { width: 28px; height: 28px; }
+.ws-btn-icon-only.ws-btn-sm { width: 34px; height: 34px; }
+.ws-btn-icon-only.ws-btn-md { width: 40px; height: 40px; }
+.ws-btn-icon-only.ws-btn-lg { width: 46px; height: 46px; }
+.ws-btn-icon-only.ws-btn-xl { width: 52px; height: 52px; }
+
+/* Disabled & Loading States */
+.ws-btn:disabled,
+.ws-btn.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ws-btn.loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+/* ====================================================================
+   VARIANTS
+===================================================================== */
+
+/* 1. Emerald (Work-Sphere Brand Primary) */
+.ws-btn-emerald {
+  background-color: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.22);
+}
+.ws-btn-emerald:hover {
+  background-color: #059669;
+  border-color: #059669;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+}
+.ws-btn-emerald:active {
+  background-color: #047857;
+  border-color: #047857;
+  transform: translateY(0);
+}
+
+/* Outline Emerald */
+.ws-btn-outline-emerald {
+  background-color: #ffffff;
+  border-color: #10b981;
+  color: #059669;
+}
+.ws-btn-outline-emerald:hover {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.ws-btn-outline-emerald:active {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+/* Soft Emerald */
+.ws-btn-soft-emerald {
+  background-color: #ecfdf5;
+  border-color: rgba(16, 185, 129, 0.2);
+  color: #059669;
+}
+.ws-btn-soft-emerald:hover {
+  background-color: #d1fae5;
+  color: #047857;
+}
+
+/* Link Emerald */
+.ws-btn-link-emerald {
+  background-color: transparent;
+  border: none;
+  color: #10b981;
+  padding: 0 0.25rem;
+  height: auto;
+}
+.ws-btn-link-emerald:hover {
+  color: #059669;
+  text-decoration: underline;
+}
+
+/* 2. Primary (Blue) */
+.ws-btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+}
+.ws-btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.ws-btn-primary:active {
+  background-color: #1e40af;
+  border-color: #1e40af;
+}
+
+/* Outline Primary */
+.ws-btn-outline-primary {
+  background-color: #ffffff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+.ws-btn-outline-primary:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Soft Primary */
+.ws-btn-soft-primary {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+.ws-btn-soft-primary:hover {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* 3. Secondary (Slate Neutral) */
+.ws-btn-secondary {
+  background-color: #f8fafc;
+  color: #334155;
+  border-color: #e2e8f0;
+}
+.ws-btn-secondary:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+/* Outline Secondary */
+.ws-btn-outline-secondary {
+  background-color: transparent;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+.ws-btn-outline-secondary:hover {
+  background-color: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+/* 4. Success */
+.ws-btn-success {
+  background-color: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+.ws-btn-success:hover {
+  background-color: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.ws-btn-outline-success {
+  background-color: transparent;
+  border-color: #16a34a;
+  color: #16a34a;
+}
+.ws-btn-outline-success:hover {
+  background-color: #dcfce7;
+}
+
+/* 5. Danger */
+.ws-btn-danger {
+  background-color: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+.ws-btn-danger:hover {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.ws-btn-outline-danger {
+  background-color: transparent;
+  border-color: #ef4444;
+  color: #ef4444;
+}
+.ws-btn-outline-danger:hover {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.ws-btn-soft-danger {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+.ws-btn-soft-danger:hover {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* 6. Warning */
+.ws-btn-warning {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border-color: #f59e0b;
+}
+.ws-btn-warning:hover {
+  background-color: #d97706;
+  border-color: #d97706;
+}
+
+.ws-btn-outline-warning {
+  background-color: transparent;
+  border-color: #f59e0b;
+  color: #d97706;
+}
+.ws-btn-outline-warning:hover {
+  background-color: #fffbeb;
+}
+
+/* 7. Info */
+.ws-btn-info {
+  background-color: #0ea5e9;
+  color: #ffffff;
+  border-color: #0ea5e9;
+}
+.ws-btn-info:hover {
+  background-color: #0284c7;
+  border-color: #0284c7;
+}
+
+.ws-btn-outline-info {
+  background-color: transparent;
+  border-color: #0ea5e9;
+  color: #0284c7;
+}
+.ws-btn-outline-info:hover {
+  background-color: #f0f9ff;
+}
+
+/* 8. Light & Ghost */
+.ws-btn-light {
+  background-color: #f8fafc;
+  color: #1e293b;
+  border-color: #e2e8f0;
+}
+.ws-btn-light:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.ws-btn-outline-light {
+  background-color: transparent;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+.ws-btn-outline-light:hover {
+  background-color: #f8fafc;
+}
+
+.ws-btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: #475569;
+}
+.ws-btn-ghost:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* 9. Dark */
+.ws-btn-dark {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+.ws-btn-dark:hover {
+  background-color: #1e293b;
+  border-color: #1e293b;
+}
+
+.ws-btn-outline-dark {
+  background-color: transparent;
+  border-color: #0f172a;
+  color: #0f172a;
+}
+.ws-btn-outline-dark:hover {
+  background-color: #f1f5f9;
+}
+
+/* 10. Link */
+.ws-btn-link {
+  background-color: transparent;
+  color: #2563eb;
+  padding: 0 0.25rem;
+  height: auto;
+  border: none;
+}
+.ws-btn-link:hover {
+  text-decoration: underline;
+  color: #1d4ed8;
+}

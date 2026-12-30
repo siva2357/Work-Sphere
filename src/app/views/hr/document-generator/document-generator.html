@@ -1,0 +1,582 @@
+<div class="doc-gen-container container-fluid py-4 px-3 px-md-4">
+
+  <!-- Global Toaster -->
+  <app-toaster position="top-right"></app-toaster>
+
+  <!-- ====================================================================
+       1. PAGE HEADER
+  ===================================================================== -->
+  <header class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <h1 class="h5 fw-bold text-dark mb-0 font-outfit">Document Generator</h1>
+        <app-badge label="Work-Sphere (WS-*)" variant="soft-emerald" size="xs" [dot]="true"></app-badge>
+        <app-badge label="PDF Engine Connected" variant="light" size="xs"></app-badge>
+      </div>
+      <p class="text-muted extra-small mb-0 mt-1">
+        Generate and publish official Offer Letters, Salary Hike Letters, Resignation &amp; Relieving Letters, Promotion Letters, Experience Certificates, and Payslips directly to employees.
+      </p>
+    </div>
+
+    <div class="d-flex align-items-center gap-2 flex-nowrap ms-md-auto">
+      <app-button
+        label="Refresh"
+        variant="outline-secondary"
+        size="sm"
+        icon="bi-arrow-clockwise"
+        [loading]="isLoadingHistory"
+        (clicked)="loadIssuedDocuments()">
+      </app-button>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       2. TOP 4 STAT CARDS
+  ===================================================================== -->
+  <app-stat-cards [cards]="statCards" colClass="col-12 col-sm-6 col-xl-3"></app-stat-cards>
+
+  <!-- ====================================================================
+       3. GENERATOR WORKBENCH (LEFT: CONFIG FORM, RIGHT: LIVE PREVIEW)
+  ===================================================================== -->
+  <div class="row g-4 mb-4">
+
+    <!-- LEFT: Document Composer Form -->
+    <div class="col-12 col-xl-6">
+      <section class="card border-0 shadow-sm rounded-4 doc-panel-card h-100">
+        <div class="card-header bg-white border-bottom p-3 p-md-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-2.5">
+            <div class="header-icon-box bg-emerald-subtle text-emerald flex-shrink-0">
+              <i class="bi bi-file-earmark-plus-fill"></i>
+            </div>
+            <div>
+              <h2 class="h6 fw-bold text-dark mb-0 font-outfit">Compose Work-Sphere Document</h2>
+              <span class="extra-small text-muted">Strictly mapped to Work-Sphere (WS) templates in Document-generator</span>
+            </div>
+          </div>
+          @if (selectedTemplate) {
+            <app-badge [label]="selectedTemplate.code" variant="soft-emerald" size="xs"></app-badge>
+          }
+        </div>
+
+        <div class="card-body p-3 p-md-4">
+          <!-- Template Quick Pills -->
+          <div class="mb-3">
+            <label class="form-label extra-small fw-bold text-dark text-uppercase letter-spacing-1 mb-2 d-block">
+              Select Work-Sphere Document Type
+            </label>
+            <div class="d-flex flex-wrap gap-1.5">
+              @for (tpl of templates; track tpl.code) {
+                <button
+                  type="button"
+                  class="btn btn-sm rounded-3 extra-small fw-semibold px-2.5 py-1.5 template-pill"
+                  [class.active]="selectedCode === tpl.code"
+                  (click)="selectedCode = tpl.code; onTemplateChange()">
+                  <span class="font-monospace me-1">{{ tpl.code }}</span>
+                  <span>{{ tpl.displayName }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="row g-3 pt-2 border-top">
+            <!-- Target Employee Dropdown -->
+            <div class="col-12">
+              <app-input-field
+                label="Target Employee"
+                type="dropdown"
+                name="targetEmployee"
+                icon="bi-person-badge"
+                [showEmptyOption]="false"
+                [options]="employeeOptions"
+                [(ngModel)]="selectedEmployeeCode"
+                (ngModelChange)="onEmployeeChange()">
+              </app-input-field>
+            </div>
+
+            <!-- External Candidate Details (when no employee selected or Offer Letter) -->
+            @if (!selectedEmployeeCode || selectedCode === 'WS-OL') {
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Recipient / Candidate Name"
+                  type="text"
+                  name="recipientName"
+                  placeholder="e.g. Siddharth Verma"
+                  [(ngModel)]="recipientName">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Recipient Email"
+                  type="email"
+                  name="recipientEmail"
+                  placeholder="candidate@example.com"
+                  [(ngModel)]="recipientEmail">
+                </app-input-field>
+              </div>
+            }
+
+            <!-- Title & Issue Date -->
+            <div class="col-12 col-md-8">
+              <app-input-field
+                label="Document Title / Subject"
+                type="text"
+                name="docTitle"
+                placeholder="Official letter title..."
+                [(ngModel)]="title">
+              </app-input-field>
+            </div>
+            <div class="col-12 col-md-4">
+              <app-input-field
+                label="Issue Date"
+                type="date"
+                name="issueDate"
+                [(ngModel)]="issueDate">
+              </app-input-field>
+            </div>
+
+            <!-- ================= OFFER LETTER (WS-OL) ================= -->
+            @if (selectedCode === 'WS-OL') {
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Offered Designation"
+                  type="text"
+                  name="offerDesignation"
+                  placeholder="e.g. Senior Software Engineer"
+                  [(ngModel)]="newDesignation">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Annual CTC"
+                  type="number"
+                  name="offerCtc"
+                  [(ngModel)]="revisedCtc">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Joining / Start Date"
+                  type="date"
+                  name="startDate"
+                  [(ngModel)]="startDate">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Offer Valid Until"
+                  type="date"
+                  name="validUntil"
+                  [(ngModel)]="validUntil">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Currency"
+                  type="dropdown"
+                  name="offerCurrency"
+                  [showEmptyOption]="false"
+                  [options]="currencyOptions"
+                  [(ngModel)]="currency">
+                </app-input-field>
+              </div>
+            }
+
+            <!-- ================= HIKE LETTER (WS-HL) ================= -->
+            @if (selectedCode === 'WS-HL') {
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Current Annual CTC"
+                  type="number"
+                  name="currentCtc"
+                  [(ngModel)]="currentCtc"
+                  (ngModelChange)="recalcRevisedCtc()">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Hike Percentage (%)"
+                  type="number"
+                  name="hikePercentage"
+                  [(ngModel)]="hikePercentage"
+                  (ngModelChange)="recalcRevisedCtc()">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Revised Annual CTC"
+                  type="number"
+                  name="revisedCtc"
+                  [(ngModel)]="revisedCtc"
+                  (ngModelChange)="recalcHikePercent()">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Effective From Date"
+                  type="date"
+                  name="hikeEffectiveDate"
+                  [(ngModel)]="effectiveDate">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Currency"
+                  type="dropdown"
+                  name="hikeCurrency"
+                  [showEmptyOption]="false"
+                  [options]="currencyOptions"
+                  [(ngModel)]="currency">
+                </app-input-field>
+              </div>
+            }
+
+            <!-- ================= RESIGNATION LETTER (WS-RL) ================= -->
+            @if (selectedCode === 'WS-RL') {
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Resignation Date"
+                  type="date"
+                  name="resignationDate"
+                  [(ngModel)]="resignationDate">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Last Working Day"
+                  type="date"
+                  name="lastWorkingDay"
+                  [(ngModel)]="lastWorkingDay">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-4">
+                <app-input-field
+                  label="Notice Period (Days)"
+                  type="number"
+                  name="noticePeriodDays"
+                  [(ngModel)]="noticePeriodDays">
+                </app-input-field>
+              </div>
+            }
+
+            <!-- ================= PROMOTION LETTER (WS-PL) ================= -->
+            @if (selectedCode === 'WS-PL') {
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="New Designation"
+                  type="text"
+                  name="promoDesignation"
+                  placeholder="e.g. Principal Engineer"
+                  [(ngModel)]="newDesignation">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-3">
+                <app-input-field
+                  label="New Level"
+                  type="text"
+                  name="promoLevel"
+                  placeholder="e.g. L6"
+                  [(ngModel)]="newLevel">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-3">
+                <app-input-field
+                  label="Effective Date"
+                  type="date"
+                  name="promoEffectiveDate"
+                  [(ngModel)]="effectiveDate">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Previous CTC"
+                  type="number"
+                  name="promoOldCtc"
+                  [(ngModel)]="currentCtc">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Revised CTC"
+                  type="number"
+                  name="promoNewCtc"
+                  [(ngModel)]="revisedCtc">
+                </app-input-field>
+              </div>
+            }
+
+            <!-- ================= EXPERIENCE CERTIFICATE (WS-EL) ================= -->
+            @if (selectedCode === 'WS-EL') {
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Joining Date"
+                  type="date"
+                  name="expJoiningDate"
+                  [(ngModel)]="startDate">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Relieving Date"
+                  type="date"
+                  name="expRelievingDate"
+                  [(ngModel)]="lastWorkingDay">
+                </app-input-field>
+              </div>
+            }
+
+            <!-- ================= PAYSLIP (WS-PAY) ================= -->
+            @if (selectedCode === 'WS-PAY') {
+              <div class="col-12 col-md-6">
+                <app-input-field
+                  label="Pay Period"
+                  type="text"
+                  name="payPeriod"
+                  placeholder="e.g. November 2026"
+                  [(ngModel)]="payPeriod">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-3">
+                <app-input-field
+                  label="Paid Days"
+                  type="number"
+                  name="paidDays"
+                  [(ngModel)]="paidDays">
+                </app-input-field>
+              </div>
+              <div class="col-12 col-md-3">
+                <app-input-field
+                  label="LOP Days"
+                  type="number"
+                  name="lopDays"
+                  [(ngModel)]="lopDays">
+                </app-input-field>
+              </div>
+            }
+
+            <!-- Remarks / Custom Body -->
+            <div class="col-12">
+              <app-input-field
+                label="Custom Note / Letter Paragraph (Optional)"
+                type="textarea"
+                name="remarks"
+                [rows]="3"
+                placeholder="Add custom appraisal comments, handover note, or official letter content..."
+                [(ngModel)]="remarks">
+              </app-input-field>
+            </div>
+
+            <!-- Signatory Details -->
+            <div class="col-12 col-md-6">
+              <app-input-field
+                label="Authorized Signatory Name"
+                type="text"
+                name="signatoryName"
+                placeholder="e.g. HR Administrator"
+                [(ngModel)]="signatoryName">
+              </app-input-field>
+            </div>
+            <div class="col-12 col-md-6">
+              <app-input-field
+                label="Signatory Role"
+                type="text"
+                name="signatoryRole"
+                placeholder="e.g. Chief Human Resources Officer"
+                [(ngModel)]="signatoryRole">
+              </app-input-field>
+            </div>
+
+            <!-- Publish to My Documents Toggle -->
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="saveToMyDocsSwitch"
+                  [(ngModel)]="saveToEmployeeDocuments" />
+                <label class="form-check-label extra-small fw-semibold text-dark" for="saveToMyDocsSwitch">
+                  Publish automatically to employee's <span class="text-emerald">My Documents</span> portal
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex align-items-center justify-content-end flex-wrap gap-2 pt-3 mt-3 border-top">
+            <app-button
+              label="Live Preview"
+              variant="outline-emerald"
+              size="sm"
+              icon="bi-eye"
+              [loading]="isPreviewing"
+              (clicked)="previewDocument()">
+            </app-button>
+
+            <app-button
+              label="Generate & Issue PDF"
+              variant="emerald"
+              size="sm"
+              icon="bi-file-earmark-pdf-fill"
+              [loading]="isGenerating"
+              (clicked)="generateAndIssuePdf(true)">
+            </app-button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT: Live Document Preview Frame -->
+    <div class="col-12 col-xl-6">
+      <section class="card border-0 shadow-sm rounded-4 doc-panel-card h-100 d-flex flex-column">
+        <div class="card-header bg-white border-bottom p-3 p-md-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-2.5">
+            <div class="header-icon-box bg-emerald-subtle text-emerald flex-shrink-0">
+              <i class="bi bi-file-richtext-fill"></i>
+            </div>
+            <div>
+              <h2 class="h6 fw-bold text-dark mb-0 font-outfit">Live Document Preview</h2>
+              <span class="extra-small text-muted">
+                @if (previewRef) {
+                  Ref: {{ previewRef }}
+                } @else {
+                  Click "Live Preview" to render directly from Document-generator
+                }
+              </span>
+            </div>
+          </div>
+          @if (previewHtmlRaw) {
+            <app-badge label="Ready for PDF" variant="soft-emerald" size="xs" [dot]="true"></app-badge>
+          }
+        </div>
+
+        <div class="card-body p-3 flex-grow-1 d-flex flex-column bg-light-subtle">
+          @if (previewHtmlRaw) {
+            <iframe
+              class="doc-preview-frame w-100 flex-grow-1 rounded-3 border bg-white shadow-sm"
+              [srcdoc]="previewHtmlSafe"
+              title="Work-Sphere Document Preview">
+            </iframe>
+          } @else {
+            <div class="preview-empty-state d-flex flex-column align-items-center justify-content-center text-center flex-grow-1 p-4">
+              <div class="empty-icon-circle bg-emerald-subtle text-emerald mb-3">
+                <i class="bi bi-file-earmark-pdf fs-2"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">No Preview Loaded Yet</h3>
+              <p class="extra-small text-muted mb-3" style="max-width: 340px;">
+                Choose a Work-Sphere template (Offer Letter, Hike Letter, Resignation Letter, Promotion, Experience, or Payslip) and click <strong>Live Preview</strong>.
+              </p>
+              <app-button
+                label="Render Live Preview"
+                variant="outline-emerald"
+                size="sm"
+                icon="bi-eye"
+                [loading]="isPreviewing"
+                (clicked)="previewDocument()">
+              </app-button>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       4. ISSUED DOCUMENTS LEDGER
+  ===================================================================== -->
+  <section class="card border-0 shadow-sm rounded-4 doc-panel-card">
+    <div class="card-header bg-white border-bottom p-3 p-md-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-2.5">
+        <div class="header-icon-box bg-emerald-subtle text-emerald flex-shrink-0">
+          <i class="bi bi-archive-fill"></i>
+        </div>
+        <div>
+          <h2 class="h6 fw-bold text-dark mb-0 font-outfit">Generated &amp; Issued Documents</h2>
+          <span class="extra-small text-muted">{{ filteredHistory.length }} official PDF records stored</span>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <input
+          type="search"
+          class="form-control form-control-sm rounded-3 extra-small"
+          style="width: 230px;"
+          placeholder="Search code, title, employee..."
+          [(ngModel)]="historySearch" />
+
+        <select
+          class="form-select form-select-sm rounded-3 extra-small"
+          style="width: 155px;"
+          [(ngModel)]="historyCategoryFilter">
+          <option value="ALL">All Categories</option>
+          <option value="Employment">Employment</option>
+          <option value="Compensation">Compensation</option>
+          <option value="Separation">Separation</option>
+          <option value="Policy">Policy</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 extra-small">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">Document Code</th>
+            <th>Template</th>
+            <th>Title</th>
+            <th>Employee</th>
+            <th>Category</th>
+            <th>Issued On</th>
+            <th>Size</th>
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (filteredHistory.length === 0) {
+            <tr>
+              <td colspan="8" class="text-center py-5 text-muted">
+                <i class="bi bi-folder2-open fs-2 d-block mb-2 opacity-50"></i>
+                No generated documents yet. Compose one above and click <strong>Generate &amp; Issue PDF</strong>.
+              </td>
+            </tr>
+          } @else {
+            @for (doc of filteredHistory; track doc.documentCode) {
+              <tr>
+                <td class="ps-4 fw-semibold font-monospace text-nowrap">{{ doc.documentCode }}</td>
+                <td class="text-nowrap">
+                  <app-badge [label]="doc.badge" variant="light" size="xs"></app-badge>
+                </td>
+                <td class="fw-semibold text-dark">{{ doc.title }}</td>
+                <td class="text-nowrap">
+                  <div class="fw-semibold text-dark">{{ doc.employeeName }}</div>
+                  <span class="text-muted font-monospace">{{ doc.employeeCode }}</span>
+                </td>
+                <td class="text-nowrap">
+                  <app-badge [label]="doc.category" [variant]="getCategoryBadgeVariant(doc.category)" size="xs"></app-badge>
+                </td>
+                <td class="text-nowrap font-monospace text-muted">{{ doc.issueDate }}</td>
+                <td class="text-nowrap text-muted">{{ doc.fileSize }}</td>
+                <td class="text-end pe-4 text-nowrap">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-emerald rounded-2 px-2 py-1 me-1.5 extra-small"
+                    [disabled]="downloadingCode === doc.documentCode"
+                    (click)="downloadDocument(doc.documentCode, doc.title)"
+                    title="Download PDF">
+                    <i class="bi bi-download me-1"></i>PDF
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger rounded-2 px-2 py-1 extra-small"
+                    (click)="deleteDocument(doc)"
+                    title="Delete Record">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>

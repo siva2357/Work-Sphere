@@ -1,0 +1,229 @@
+:host {
+  display: block;
+  width: 100%;
+  --emerald-primary: #10b981;
+  --emerald-dark: #059669;
+  --emerald-subtle: #ecfdf5;
+  --emerald-light: #f0fdf4;
+  --emerald-border: rgba(16, 185, 129, 0.22);
+}
+
+.text-emerald {
+  color: var(--emerald-primary) !important;
+}
+
+.bg-emerald {
+  background-color: var(--emerald-primary) !important;
+}
+
+.bg-emerald-subtle {
+  background-color: var(--emerald-subtle) !important;
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+.letter-spacing-1 {
+  letter-spacing: 0.05em;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.shadow-xs {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shadow-2xs {
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03);
+}
+
+/* ====================================================================
+   1. PAGE HEADER & NAVIGATION TABS
+===================================================================== */
+.page-header {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  border: 1px solid var(--emerald-border) !important;
+}
+
+.header-icon-box {
+  width: 52px;
+  height: 52px;
+}
+
+.org-tab-btn {
+  color: #475569;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.org-tab-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.org-tab-btn.active {
+  background-color: var(--emerald-primary);
+  border-color: var(--emerald-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+}
+
+/* ====================================================================
+   2. SEARCH & TOOLBAR INPUTS
+===================================================================== */
+.search-input-group .input-group-text,
+.search-input-group .form-control {
+  border-color: #e2e8f0;
+}
+
+.search-input-group:focus-within .input-group-text,
+.search-input-group:focus-within .form-control {
+  border-color: var(--emerald-primary);
+}
+
+/* ====================================================================
+   3. ROLES SIDEBAR & RBAC MATRIX
+===================================================================== */
+.role-item {
+  border-color: #f1f5f9 !important;
+  transition: all 0.15s ease;
+}
+
+.role-item:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1 !important;
+}
+
+.active-role {
+  background-color: var(--emerald-primary) !important;
+  border-color: var(--emerald-primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+}
+
+.module-card {
+  border-color: #e2e8f0 !important;
+}
+
+.action-tile {
+  border-color: #e5e7eb;
+  transition: all 0.15s ease;
+}
+
+.action-tile:hover {
+  border-color: #cbd5e1;
+}
+
+.action-tile-active {
+  border-color: var(--emerald-primary) !important;
+  background-color: #f0fdf4 !important;
+}
+
+.scope-select {
+  max-width: 132px;
+  font-size: 0.72rem;
+  color: var(--emerald-dark);
+  font-weight: 600;
+  border-color: rgba(16, 185, 129, 0.4);
+  background-color: #ffffff;
+}
+
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  font-size: 0.85rem;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse {
+  animation: pulseGlow 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ====================================================================
+   4. RBAC MATRIX HIGH-VISIBILITY CUSTOM CHECKBOXES
+===================================================================== */
+:host ::ng-deep .matrix-checkbox,
+.matrix-checkbox {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  margin: 0 auto !important;
+  border: 2px solid #64748b !important; /* Bold, high-contrast slate-500 border */
+  border-radius: 5px !important;
+  background-color: #ffffff !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease-in-out !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  vertical-align: middle !important;
+}
+
+:host ::ng-deep .matrix-checkbox:hover,
+.matrix-checkbox:hover {
+  border-color: #059669 !important;
+  background-color: #f0fdf4 !important;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25) !important;
+  transform: scale(1.1);
+}
+
+:host ::ng-deep .matrix-checkbox:checked,
+.matrix-checkbox:checked {
+  background-color: #10b981 !important; /* Vibrant emerald green */
+  border-color: #059669 !important;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35) !important;
+}
+
+:host ::ng-deep .matrix-checkbox:checked::after,
+.matrix-checkbox:checked::after {
+  content: "" !important;
+  display: block !important;
+  width: 5px !important;
+  height: 10px !important;
+  border: solid #ffffff !important;
+  border-width: 0 2.5px 2.5px 0 !important;
+  transform: rotate(45deg) translate(-1px, -1px) !important;
+}
+
+:host ::ng-deep .matrix-checkbox:focus,
+.matrix-checkbox:focus {
+  border-color: #10b981 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+}
+
+:host ::ng-deep .matrix-checkbox-all,
+.matrix-checkbox-all {
+  border-color: #334155 !important;
+  border-width: 2.2px !important;
+}
+
+:host ::ng-deep .matrix-checkbox-all:checked,
+.matrix-checkbox-all:checked {
+  background-color: #059669 !important;
+  border-color: #047857 !important;
+}

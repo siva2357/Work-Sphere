@@ -1,0 +1,275 @@
+<div class="attendance-sheet-container container-fluid py-4 px-3 px-md-4">
+
+  <!-- Global Toaster -->
+  <app-toaster position="top-right"></app-toaster>
+
+  <!-- ====================================================================
+       ROOT-LEVEL CELL TEMPLATES FOR REUSABLE <app-table>
+  ===================================================================== -->
+  <ng-template #dateTpl let-row="row">
+    <span class="fw-semibold text-dark">{{ row.date }} ({{ row.dayOfWeek }})</span>
+  </ng-template>
+
+  <ng-template #clockInTpl let-row="row">
+    <span [class.text-muted]="row.punchIn === '--:--'" [class.fw-semibold]="row.punchIn !== '--:--'">
+      {{ row.punchIn }}
+    </span>
+  </ng-template>
+
+  <ng-template #clockOutTpl let-row="row">
+    <span [class.text-muted]="row.punchOut === '--:--'" [class.fw-semibold]="row.punchOut !== '--:--'">
+      {{ row.punchOut }}
+    </span>
+  </ng-template>
+
+  <ng-template #workHoursTpl let-row="row">
+    <span class="fw-semibold" [class.text-muted]="row.workHours === '--'"
+      [class.text-emerald]="row.workHours !== '--'">
+      {{ row.workHours }}
+    </span>
+  </ng-template>
+
+  <ng-template #overtimeTpl let-row="row">
+    @if (row.overtime !== '--') {
+    <app-badge [label]="row.overtime" variant="soft-info" size="xs"></app-badge>
+    } @else {
+    <span class="text-muted">--</span>
+    }
+  </ng-template>
+
+  <ng-template #modeTpl let-row="row">
+    @if (row.workMode !== '--') {
+    <app-badge [label]="row.workMode" variant="light" size="xs"></app-badge>
+    } @else {
+    <span class="text-muted">--</span>
+    }
+  </ng-template>
+
+  <ng-template #approvalTpl let-row="row">
+    <span class="d-inline-flex align-items-center gap-1"
+      [class.text-emerald]="row.approvalStatus === 'Approved' || row.approvalStatus === 'Auto-Approved'"
+      [class.text-warning-emphasis]="row.approvalStatus === 'Pending Regularization'"
+      [class.text-muted]="row.approvalStatus === '--'">
+      @if (row.approvalStatus === 'Auto-Approved' || row.approvalStatus === 'Approved') {
+      <i class="bi bi-check-circle-fill text-emerald"></i>
+      }
+      <span>{{ row.approvalStatus }}</span>
+    </span>
+  </ng-template>
+
+  <ng-template #statusTpl let-row="row">
+    <app-badge [label]="row.status" [variant]="getStatusBadgeVariant(row.status)" size="xs" [dot]="true"></app-badge>
+  </ng-template>
+
+  <ng-template #actionsTpl let-row="row">
+    <div class="dropdown">
+      <button
+        class="btn btn-sm btn-link text-secondary p-1 rounded-2 border-0 shadow-none"
+        type="button"
+        data-bs-toggle="dropdown"
+        data-bs-boundary="viewport"
+        aria-expanded="false"
+        (click)="$event.stopPropagation()"
+        title="Log Actions">
+        <i class="bi bi-three-dots-vertical fs-6"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 py-1 extra-small">
+        <li>
+          <button class="dropdown-item d-flex align-items-center gap-2 py-1.5" type="button"
+            (click)="updateDailyLogStatus(row, 'Present', $event)">
+            <i class="bi bi-check-circle text-emerald"></i>
+            <span>Mark as Present</span>
+          </button>
+        </li>
+        <li>
+          <button class="dropdown-item d-flex align-items-center gap-2 py-1.5" type="button"
+            (click)="updateDailyLogStatus(row, 'Late', $event)">
+            <i class="bi bi-clock-history text-warning"></i>
+            <span>Mark as Late</span>
+          </button>
+        </li>
+        <li>
+          <button class="dropdown-item d-flex align-items-center gap-2 py-1.5" type="button"
+            (click)="updateDailyLogStatus(row, 'On Leave', $event)">
+            <i class="bi bi-calendar2-minus text-info"></i>
+            <span>Mark as On Leave</span>
+          </button>
+        </li>
+        <li>
+          <button class="dropdown-item d-flex align-items-center gap-2 py-1.5 text-danger" type="button"
+            (click)="updateDailyLogStatus(row, 'Absent', $event)">
+            <i class="bi bi-x-circle"></i>
+            <span>Mark as Absent</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </ng-template>
+
+
+  <!-- ====================================================================
+       1. PAGE HEADER & BACK NAVIGATION
+  ===================================================================== -->
+  <header
+    class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <a routerLink="/attendance-management"
+        class="btn btn-light rounded-circle shadow-sm p-2 d-flex align-items-center justify-content-center back-nav-btn"
+        title="Return to Attendance Management">
+        <i class="bi bi-arrow-left fs-5 text-dark"></i>
+      </a>
+      <div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <h1 class="h5 fw-bold text-dark mb-0 font-outfit">Individual Attendance Sheet</h1>
+          <app-badge label="Monthly Ledger" variant="soft-emerald" size="xs" [dot]="true"></app-badge>
+          @if (employee) {
+          <app-badge [label]="employee.id" variant="light" size="xs"></app-badge>
+          }
+        </div>
+        <p class="text-muted extra-small mb-0 mt-1">
+          Detailed monthly clock-in records, punch timestamps, daily work hours, and overtime verification for {{
+          employee?.name }}.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Controls: Month Dropdown, Print & Export -->
+    <div class="d-flex align-items-center gap-2 flex-wrap ms-md-auto">
+      <div style="min-width: 165px;">
+        <app-input-field type="dropdown" name="sheetMonthSelector" icon="bi-calendar3" [showEmptyOption]="false"
+          [options]="availableMonths" [(ngModel)]="selectedMonth" (valueChange)="onMonthChange()">
+        </app-input-field>
+      </div>
+
+      <app-button label="Print Sheet" variant="outline-secondary" size="sm" icon="bi-printer" (clicked)="printSheet()">
+      </app-button>
+
+      <app-button label="Export CSV" variant="emerald" size="sm" icon="bi-download" (clicked)="exportSheet()">
+      </app-button>
+    </div>
+  </header>
+
+
+  <!-- ====================================================================
+       2. EMPLOYEE DOSSIER BANNER CARD
+  ===================================================================== -->
+  @if (employee) {
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 employee-sheet-card">
+    <div class="card-body p-3 p-md-4">
+      <div
+        class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+
+        <!-- Avatar & Core Info -->
+        <div class="d-flex align-items-center gap-3">
+          <div class="sheet-avatar-circle flex-shrink-0" [style.background-color]="employee.avatarColor">
+            {{ getInitials(employee.name) }}
+          </div>
+          <div>
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+              <h2 class="h5 fw-bold text-dark mb-0 font-outfit">{{ employee.name }}</h2>
+              <app-badge [label]="employee.id" variant="light" size="xs"></app-badge>
+              <app-badge [label]="'Today: ' + employee.todayStatus"
+                [variant]="getStatusBadgeVariant(employee.todayStatus)" size="xs" [dot]="true"></app-badge>
+            </div>
+            <p class="text-muted extra-small mb-0">
+              <strong>{{ employee.designation || employee.role }}</strong> &bull;
+              <span>{{ employee.department }}</span> &bull;
+              <span class="font-monospace text-emerald">{{ employee.email }}</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Manager & Location Pills -->
+        <div class="d-flex align-items-center gap-2 flex-wrap ms-md-auto">
+          <div class="p-2 px-3 rounded-3 bg-light-subtle border extra-small text-start">
+            <span class="text-muted d-block">Reporting Manager</span>
+            <strong class="text-dark">{{ employee.managerName }}</strong>
+          </div>
+
+          <div class="p-2 px-3 rounded-3 bg-light-subtle border extra-small text-start">
+            <span class="text-muted d-block">Work Location &amp; Mode</span>
+            <strong class="text-dark">{{ employee.location }} &bull; {{ employee.workMode }}</strong>
+          </div>
+
+          @if (employee.todayStatus === 'Pending') {
+          <app-button label="Send Reminder Email" variant="warning" size="sm" icon="bi-bell-fill"
+            (clicked)="sendReminder()">
+          </app-button>
+          }
+        </div>
+
+      </div>
+    </div>
+  </div>
+  }
+
+
+  <!-- ====================================================================
+       3. MONTHLY METRIC HIGHLIGHTS (<app-stat-cards>)
+  ===================================================================== -->
+  <app-stat-cards [cards]="statCards"></app-stat-cards>
+
+
+  <!-- ====================================================================
+       4. FILTER TOOLBAR CARD (<app-input-field>, Apply/Reset & Chips)
+  ===================================================================== -->
+  <section class="card border-0 shadow-sm rounded-4 mb-3 attendance-card">
+    <div class="card-body p-3 p-md-4">
+      <div class="row g-2 align-items-center">
+        <div class="col-12 col-md-5 col-xl-5">
+          <app-input-field type="search" name="sheetSearch"
+            placeholder="Search date, day, status, work mode, or remarks..." [clearable]="true"
+            [(ngModel)]="draftSearchQuery">
+          </app-input-field>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-xl-4">
+          <app-input-field type="dropdown" name="sheetStatusFilter" icon="bi-funnel" [showEmptyOption]="false"
+            [options]="statusFilterOptions" [(ngModel)]="draftStatusFilter">
+          </app-input-field>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-3 col-xl-3 d-flex align-items-center justify-content-end gap-2">
+          <app-button label="Apply" variant="emerald" size="sm" icon="bi-funnel-fill" (clicked)="applyFilters()">
+          </app-button>
+          <app-button label="Reset" variant="outline-secondary" size="sm" icon="bi-arrow-counterclockwise"
+            (clicked)="resetFilters()">
+          </app-button>
+        </div>
+      </div>
+
+      @if (activeFilterChips.length > 0) {
+      <div class="d-flex align-items-center flex-wrap gap-2 pt-3 mt-3 border-top border-light-subtle">
+        <span class="extra-small fw-semibold text-muted me-1">
+          <i class="bi bi-sliders me-1 text-emerald"></i>Active Filters:
+        </span>
+        @for (chip of activeFilterChips; track chip.key) {
+        <app-chip [label]="chip.label" [value]="chip.key" [icon]="chip.icon" variant="emerald" size="sm"
+          [removable]="true" (removed)="removeFilterChip(chip.key)">
+        </app-chip>
+        }
+      </div>
+      }
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       5. REUSABLE <app-table> & <app-pagination>
+  ===================================================================== -->
+  <div class="mb-3">
+    <app-table [columns]="tableColumns" [data]="paginatedLogs"
+      emptyMessage="No attendance log entries match your current filter criteria.">
+    </app-table>
+  </div>
+
+  @if (filteredLogs.length > 0) {
+  <section class="card border-0 shadow-sm rounded-4 p-3">
+    <app-pagination [currentPage]="effectiveCurrentPage" [pageSize]="pageSize" [pageSizeOptions]="[7, 10, 15, 31]"
+      [totalItems]="filteredLogs.length" [showFirstLast]="true" (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)">
+    </app-pagination>
+  </section>
+  }
+
+</div>
