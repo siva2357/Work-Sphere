@@ -1,5 +1,5 @@
 /* =========================================================
-   PUBLIC FOOTER COMPONENT STYLES
+   PUBLIC FOOTER — CLEAN FULL-LIGHT ENTERPRISE FOOTER
 ========================================================= */
 
 :host {
@@ -7,10 +7,32 @@
   width: 100%;
 }
 
+.public-footer {
+  position: relative;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+.footer-glow-line {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 75%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.45), transparent);
+}
+
 .footer-logo {
   height: 46px;
   width: auto;
   object-fit: contain;
+}
+
+.footer-status-pill {
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.28);
 }
 
 .footer-status-dot {
@@ -32,3 +54,6 @@
   color: #059669;
 }
 
+.footer-bottom {
+  border-top: 1px solid #e2e8f0;
+}

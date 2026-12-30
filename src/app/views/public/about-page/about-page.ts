@@ -55,8 +55,8 @@ export class AboutPage {
     },
     {
       year: 'Work-Sphere 2.0',
-      title: 'Payroll, Official Letters & Recruitment',
-      detail: 'Completed the full-stack suite with automated payslips, letter generation, and candidate pipeline tracking.',
+      title: 'Payroll, Document Studio & AI Biometrics',
+      detail: 'Completed the standalone enterprise suite with automated payroll, PDF letter generation, and local face-recognition attendance.',
     },
   ];
 
@@ -64,6 +64,6 @@ export class AboutPage {
     { label: 'Frontend Framework', value: 'Angular 20 Standalone Architecture', icon: 'bi-code-square' },
     { label: 'Design System', value: 'Emerald & Slate Enterprise UI + Bootstrap 5', icon: 'bi-palette2' },
     { label: 'Security & Access', value: 'JWT Interceptors + Role & Auth Guards', icon: 'bi-shield-check' },
-    { label: 'Data Coverage', value: '100+ Sample Enterprise Personnel & Live APIs', icon: 'bi-database-check' },
+    { label: 'Intelligence & Docs', value: 'Local ONNX Face Biometrics & PDF Studio', icon: 'bi-cpu-fill' },
   ];
 }

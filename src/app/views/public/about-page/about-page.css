@@ -1,15 +1,139 @@
 /* ====================================================================
-   ABOUT PAGE STYLES (Work-Sphere Emerald Green & White Theme)
+   ABOUT PAGE STYLES — FULL LIGHT THEME + MULTI-SHAPE FLUID WAVES
 ===================================================================== */
 
 :host {
   display: block;
   width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
-.about-hero {
-  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-  border: 1px solid rgba(16, 185, 129, 0.22) !important;
+.about-page {
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #059669;
+  margin-bottom: 0.65rem;
+}
+
+.section-block {
+  padding: 4.75rem 0;
+  background-color: #ffffff;
+}
+
+.section-border-top {
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Shared Section Wave Infrastructure */
+.wave-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-wave-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.section-foreground {
+  position: relative;
+  z-index: 2;
+}
+
+.fluid-svg {
+  position: absolute;
+  left: -6%;
+  bottom: 0;
+  width: 112%;
+  height: 100%;
+  will-change: transform;
+}
+
+.wave-drift-slow {
+  animation: waveDrift 17s ease-in-out infinite alternate;
+}
+
+.wave-drift-rev {
+  animation: waveDriftRev 14s ease-in-out infinite alternate;
+}
+
+.wave-fade-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 65px;
+  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.wave-fade-bottom {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 95px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+}
+
+@keyframes waveDrift {
+  0%   { transform: translate3d(-2%, 6px, 0); }
+  100% { transform: translate3d(2.5%, -6px, 0); }
+}
+
+@keyframes waveDriftRev {
+  0%   { transform: translate3d(2%, -5px, 0); }
+  100% { transform: translate3d(-2%, 6px, 0); }
+}
+
+/* Full-Bleed Hero */
+.page-hero {
+  width: 100%;
+  padding: 7.5rem 0 4.75rem;
+  background-color: #ffffff;
+}
+
+.page-hero-title {
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.fluid-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.fluid-orb.orb-left {
+  width: 500px;
+  height: 420px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, rgba(167, 243, 208, 0.18) 55%, transparent 75%);
+}
+
+.fluid-orb.orb-right {
+  width: 520px;
+  height: 420px;
+  top: -40px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(110, 231, 183, 0.18) 55%, transparent 75%);
+}
+
+.mission-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
 }
 
 .about-icon-badge {
@@ -19,17 +143,53 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
+/* Principle Feature Cards */
 .value-card {
-  border: 1px solid #e2e8f0 !important;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .value-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(16, 185, 129, 0.4) !important;
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+}
+
+/* Open Timeline & Stack Rows */
+.timeline-list {
+  border-left: 2px solid rgba(16, 185, 129, 0.32);
+  margin-left: 0.4rem;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+.spec-row {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.spec-row:first-child {
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
 }
 
 .about-spec-icon {
@@ -43,3 +203,51 @@
   flex-shrink: 0;
 }
 
+.mission-stat-label {
+  font-size: 0.72rem;
+  display: block;
+}
+
+@media (max-width: 991.98px) {
+  .page-hero {
+    padding: 6.25rem 0 3.5rem;
+  }
+
+  .section-block {
+    padding: 3.5rem 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .fluid-orb.orb-left,
+  .fluid-orb.orb-right {
+    width: 300px;
+    height: 240px;
+    filter: blur(70px);
+  }
+
+  .page-hero-title {
+    font-size: clamp(1.7rem, 6vw, 2.25rem);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-hero {
+    padding: 5.5rem 0 3rem;
+  }
+
+  .section-block {
+    padding: 2.75rem 0;
+  }
+
+  .mission-stat-label {
+    font-size: 0.66rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-drift-slow,
+  .wave-drift-rev {
+    animation: none !important;
+  }
+}

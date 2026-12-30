@@ -153,5 +153,52 @@ export const SAMPLE_105_EMPLOYEES: SampleEmployeeData[] = [
     phone: "+91 98490 30004",
     initialPassword: "Divya@123",
     managerEmployeeCode: "SUBK-HR-003"
+  },
+
+  // ==================== IT ADMINISTRATION & SUPPORT HIERARCHY ====================
+  // 10. Head of IT Administration (L3) - Reports to CTO / Director of Technology
+  {
+    employeeCode: "SUBK-ITADM-001",
+    fullName: "Karthikeya Nair",
+    email: "karthikeya.nair@subk.co.in",
+    departmentCode: "IT_ADMIN",
+    levelCode: "L3",
+    designationCode: "Head of IT Administration & Support",
+    roleCode: "EMP_IT_ADMIN",
+    employmentType: "Full-time",
+    workLocation: "Hyderabad HQ, India",
+    phone: "+91 98490 40001",
+    initialPassword: "Karthik@123",
+    managerEmployeeCode: "SUBK-IT-001"
+  },
+  // 11. Senior IT Administrator (L6) - Hardware, Laptops & System Access
+  {
+    employeeCode: "SUBK-ITADM-002",
+    fullName: "Prashanth Kulkarni",
+    email: "prashanth.kulkarni@subk.co.in",
+    departmentCode: "IT_ADMIN",
+    levelCode: "L6",
+    designationCode: "Senior IT Administrator (Hardware & Access)",
+    roleCode: "EMP_IT_ADMIN",
+    employmentType: "Full-time",
+    workLocation: "Hyderabad HQ, India",
+    phone: "+91 98490 40002",
+    initialPassword: "Prashanth@123",
+    managerEmployeeCode: "SUBK-ITADM-001"
+  },
+  // 12. Junior IT Support Administrator (L8) - Frontline Device & Technical Support
+  {
+    employeeCode: "SUBK-ITADM-003",
+    fullName: "Sandeep Reddy",
+    email: "sandeep.reddy@subk.co.in",
+    departmentCode: "IT_ADMIN",
+    levelCode: "L8",
+    designationCode: "Junior IT Support Administrator",
+    roleCode: "EMP_SUPPORT_AGENT",
+    employmentType: "Full-time",
+    workLocation: "Hyderabad HQ, India",
+    phone: "+91 98490 40003",
+    initialPassword: "Sandeep@123",
+    managerEmployeeCode: "SUBK-ITADM-002"
   }
 ];

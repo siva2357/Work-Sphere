@@ -1,209 +1,253 @@
 <div class="contact-page">
 
   <!-- ====================================================================
-       1. HEADER BANNER
+       1. HERO — SWEEPING EMERALD FLUID WAVE
   ===================================================================== -->
-  <section class="contact-hero card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-    <div class="card-body p-4 p-md-5 text-center">
-      <span class="badge bg-emerald-subtle text-emerald rounded-pill px-3 py-1.5 extra-small fw-bold text-uppercase letter-spacing-1 mb-2">
-        Connect With Us
-      </span>
-      <h1 class="fw-bold text-dark mb-2">Talk to the <span class="text-emerald">Work-Sphere</span> Team</h1>
-      <p class="text-muted mx-auto mb-0" style="max-width: 620px; font-size: 0.98rem; line-height: 1.65;">
+  <section class="page-hero wave-section">
+    <div class="section-wave-bg" aria-hidden="true">
+      <div class="fluid-orb orb-left"></div>
+      <div class="fluid-orb orb-right"></div>
+
+      <svg class="fluid-svg wave-drift-slow" viewBox="0 0 1440 380" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ctHeroFill1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.52" />
+            <stop offset="50%" stop-color="#34d399" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0.12" />
+          </linearGradient>
+          <linearGradient id="ctHeroStroke1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0" />
+            <stop offset="30%" stop-color="#10b981" stop-opacity="0.48" />
+            <stop offset="70%" stop-color="#059669" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M-60,230 C260,120 530,310 830,195 C1110,85 1290,225 1500,145 L1500,380 L-60,380 Z" fill="url(#ctHeroFill1)" />
+        <path d="M-60,230 C260,120 530,310 830,195 C1110,85 1290,225 1500,145" fill="none" stroke="url(#ctHeroStroke1)" stroke-width="2" />
+      </svg>
+
+      <div class="wave-fade-bottom"></div>
+    </div>
+
+    <div class="container px-3 px-md-4 section-foreground text-center">
+      <span class="section-eyebrow">Connect With Us</span>
+      <h1 class="page-hero-title fw-bold text-dark mb-3">
+        Talk to the <span class="text-emerald">Work-Sphere</span> Team
+      </h1>
+      <p class="text-muted mx-auto mb-0" style="max-width: 620px; font-size: 1.02rem; line-height: 1.7;">
         Have questions about onboarding your organization, configuring role hierarchies, or scheduling a live product walkthrough? We are here to help.
       </p>
     </div>
   </section>
 
   <!-- ====================================================================
-       2. MAIN SPLIT: CONTACT FORM (7 COLS) & CHANNELS + FAQ (5 COLS)
+       2. MAIN OPEN SPLIT — DUAL ASYMMETRIC CORNER FLUID WAVES
   ===================================================================== -->
-  <div class="row g-4 mb-5">
-
-    <!-- Left: Interactive Inquiry & Demo Form -->
-    <div class="col-12 col-lg-7">
-      <div class="card border-0 shadow-sm rounded-4 h-100">
-        <div class="card-body p-4 p-md-5">
-          <div class="d-flex align-items-center justify-content-between mb-4">
-            <div>
-              <h2 class="h5 fw-bold text-dark mb-1">Send Us a Message</h2>
-              <p class="extra-small text-muted mb-0">Fill out the details below and our enterprise specialists will respond promptly.</p>
-            </div>
-            <div class="contact-icon-box bg-emerald-subtle text-emerald">
-              <i class="bi bi-envelope-paper-fill"></i>
-            </div>
-          </div>
-
-          @if (submittedSuccess) {
-            <div class="p-4 rounded-4 bg-emerald-subtle border border-success border-opacity-25 text-center my-4">
-              <div class="contact-icon-box bg-emerald text-white mx-auto mb-3">
-                <i class="bi bi-check-lg"></i>
-              </div>
-              <h3 class="h5 fw-bold text-dark mb-1">Inquiry Received!</h3>
-              <p class="small text-muted mb-3">
-                Thank you, <strong>{{ contactForm.fullName }}</strong>. We have logged your request regarding
-                <strong>{{ contactForm.topic }}</strong> and will reach out to <strong>{{ contactForm.workEmail }}</strong> shortly.
-              </p>
-              <app-button
-                label="Send Another Message"
-                variant="outline-emerald"
-                size="sm"
-                icon="bi-arrow-repeat"
-                (clicked)="resetForm()">
-              </app-button>
-            </div>
-          } @else {
-            @if (errorMessage) {
-              <div class="alert alert-danger d-flex align-items-center gap-2 py-2.5 px-3 rounded-3 small mb-3">
-                <i class="bi bi-exclamation-triangle-fill"></i>
-                <span>{{ errorMessage }}</span>
-              </div>
-            }
-
-            <form (ngSubmit)="onSubmit()">
-              <div class="row g-3">
-                <!-- Full Name -->
-                <div class="col-12 col-md-6">
-                  <app-input-field
-                    label="Full Name"
-                    type="text"
-                    name="fullName"
-                    icon="bi-person"
-                    placeholder="e.g. Priya Sharma"
-                    [required]="true"
-                    [validate]="true"
-                    [(ngModel)]="contactForm.fullName">
-                  </app-input-field>
-                </div>
-
-                <!-- Corporate Email -->
-                <div class="col-12 col-md-6">
-                  <app-input-field
-                    label="Corporate Email"
-                    type="email"
-                    name="workEmail"
-                    placeholder="name@company.com"
-                    [required]="true"
-                    [validate]="true"
-                    [(ngModel)]="contactForm.workEmail">
-                  </app-input-field>
-                </div>
-
-                <!-- Organization Name -->
-                <div class="col-12 col-md-6">
-                  <app-input-field
-                    label="Organization Name"
-                    type="text"
-                    name="companyName"
-                    icon="bi-building"
-                    placeholder="Acme Corporation"
-                    [(ngModel)]="contactForm.companyName">
-                  </app-input-field>
-                </div>
-
-                <!-- Team Size Dropdown -->
-                <div class="col-12 col-md-6">
-                  <app-input-field
-                    label="Workforce Size"
-                    type="dropdown"
-                    name="teamSize"
-                    icon="bi-people"
-                    [showEmptyOption]="false"
-                    [options]="teamSizeOptions"
-                    [(ngModel)]="contactForm.teamSize">
-                  </app-input-field>
-                </div>
-
-                <!-- Topic Dropdown -->
-                <div class="col-12">
-                  <app-input-field
-                    label="Inquiry Topic"
-                    type="dropdown"
-                    name="topic"
-                    icon="bi-chat-left-text"
-                    [showEmptyOption]="false"
-                    [options]="topicOptions"
-                    [(ngModel)]="contactForm.topic">
-                  </app-input-field>
-                </div>
-
-                <!-- Message Textarea -->
-                <div class="col-12">
-                  <app-input-field
-                    label="How can we help your team?"
-                    type="textarea"
-                    name="message"
-                    [rows]="4"
-                    placeholder="Tell us about your departments, HR workflows, or project management requirements..."
-                    [required]="true"
-                    [validate]="true"
-                    [(ngModel)]="contactForm.message">
-                  </app-input-field>
-                </div>
-
-                <div class="col-12 pt-2">
-                  <app-button
-                    type="submit"
-                    label="Submit Inquiry"
-                    variant="emerald"
-                    size="md"
-                    icon="bi-send-fill"
-                    [block]="true"
-                    [loading]="isSubmitting"
-                    loadingText="Sending message...">
-                  </app-button>
-                </div>
-              </div>
-            </form>
-          }
-        </div>
-      </div>
+  <section class="section-block section-border-top wave-section">
+    <div class="section-wave-bg" aria-hidden="true">
+      <svg class="fluid-svg wave-drift-rev" viewBox="0 0 1440 760" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ctBodyTopRight" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.4" />
+            <stop offset="55%" stop-color="#d1fae5" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="ctBodyBottomLeft" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.36" />
+            <stop offset="55%" stop-color="#a7f3d0" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Upper-right draping organic fluid wave -->
+        <path d="M720,0 L1500,0 L1500,320 C1310,370 1120,210 920,255 C790,285 740,140 720,0 Z" fill="url(#ctBodyTopRight)" />
+        <!-- Lower-left sweeping organic fluid tide -->
+        <path d="M-60,460 C210,390 420,565 760,515 C1060,470 1280,625 1500,560 L1500,760 L-60,760 Z" fill="url(#ctBodyBottomLeft)" />
+        <path d="M-60,460 C210,390 420,565 760,515 C1060,470 1280,625 1500,560" fill="none" stroke="#10b981" stroke-opacity="0.34" stroke-width="1.8" />
+      </svg>
+      <div class="wave-fade-top"></div>
     </div>
 
-    <!-- Right: Direct Contact Channels & Quick FAQs -->
-    <div class="col-12 col-lg-5">
-      <div class="d-flex flex-column gap-3">
-        @for (ch of contactChannels; track ch.title) {
-          <div class="card border-0 shadow-sm rounded-4 channel-card">
-            <div class="card-body p-3.5 d-flex align-items-start gap-3">
+    <div class="container px-3 px-md-4 section-foreground">
+      <div class="row g-5">
+
+        <!-- Left: Clean Frosted Inquiry Form -->
+        <div class="col-12 col-lg-7">
+          <div class="contact-form-panel rounded-4 p-3 p-sm-4 p-md-5 h-100">
+            <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+              <div class="min-w-0">
+                <h2 class="h4 fw-bold text-dark mb-1">Send Us a Message</h2>
+                <p class="extra-small text-muted mb-0">Fill out the details below and our enterprise specialists will respond promptly.</p>
+              </div>
               <div class="contact-icon-box bg-emerald-subtle text-emerald flex-shrink-0">
-                <i class="bi {{ ch.icon }}"></i>
+                <i class="bi bi-envelope-paper-fill"></i>
               </div>
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                  <h3 class="h6 fw-bold text-dark mb-0 small">{{ ch.title }}</h3>
-                  <span class="badge bg-emerald-subtle text-emerald rounded-pill extra-small px-2 py-0.5">
-                    {{ ch.badge }}
-                  </span>
+            </div>
+
+            @if (submittedSuccess) {
+              <div class="p-4 rounded-4 bg-emerald-subtle border border-success border-opacity-25 text-center my-4">
+                <div class="contact-icon-box bg-emerald text-white mx-auto mb-3">
+                  <i class="bi bi-check-lg"></i>
                 </div>
-                <p class="extra-small text-muted mb-1.5">{{ ch.detail }}</p>
-                <span class="small fw-semibold text-emerald">{{ ch.contact }}</span>
+                <h3 class="h5 fw-bold text-dark mb-1">Inquiry Received!</h3>
+                <p class="small text-muted mb-3">
+                  Thank you, <strong>{{ contactForm.fullName }}</strong>. We have logged your request regarding
+                  <strong>{{ contactForm.topic }}</strong> and will reach out to <strong>{{ contactForm.workEmail }}</strong> shortly.
+                </p>
+                <app-button
+                  label="Send Another Message"
+                  variant="outline-emerald"
+                  size="sm"
+                  icon="bi-arrow-repeat"
+                  (clicked)="resetForm()">
+                </app-button>
               </div>
+            } @else {
+              @if (errorMessage) {
+                <div class="alert alert-danger d-flex align-items-center gap-2 py-2.5 px-3 rounded-3 small mb-3">
+                  <i class="bi bi-exclamation-triangle-fill"></i>
+                  <span>{{ errorMessage }}</span>
+                </div>
+              }
+
+              <form (ngSubmit)="onSubmit()">
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <app-input-field
+                      label="Full Name"
+                      type="text"
+                      name="fullName"
+                      icon="bi-person"
+                      placeholder="e.g. Priya Sharma"
+                      [required]="true"
+                      [validate]="true"
+                      [(ngModel)]="contactForm.fullName">
+                    </app-input-field>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <app-input-field
+                      label="Corporate Email"
+                      type="email"
+                      name="workEmail"
+                      placeholder="name@company.com"
+                      [required]="true"
+                      [validate]="true"
+                      [(ngModel)]="contactForm.workEmail">
+                    </app-input-field>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <app-input-field
+                      label="Organization Name"
+                      type="text"
+                      name="companyName"
+                      icon="bi-building"
+                      placeholder="Acme Corporation"
+                      [(ngModel)]="contactForm.companyName">
+                    </app-input-field>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <app-input-field
+                      label="Workforce Size"
+                      type="dropdown"
+                      name="teamSize"
+                      icon="bi-people"
+                      [showEmptyOption]="false"
+                      [options]="teamSizeOptions"
+                      [(ngModel)]="contactForm.teamSize">
+                    </app-input-field>
+                  </div>
+
+                  <div class="col-12">
+                    <app-input-field
+                      label="Inquiry Topic"
+                      type="dropdown"
+                      name="topic"
+                      icon="bi-chat-left-text"
+                      [showEmptyOption]="false"
+                      [options]="topicOptions"
+                      [(ngModel)]="contactForm.topic">
+                    </app-input-field>
+                  </div>
+
+                  <div class="col-12">
+                    <app-input-field
+                      label="How can we help your team?"
+                      type="textarea"
+                      name="message"
+                      [rows]="4"
+                      placeholder="Tell us about your departments, HR workflows, or project management requirements..."
+                      [required]="true"
+                      [validate]="true"
+                      [(ngModel)]="contactForm.message">
+                    </app-input-field>
+                  </div>
+
+                  <div class="col-12 pt-2">
+                    <app-button
+                      type="submit"
+                      label="Submit Inquiry"
+                      variant="emerald"
+                      size="md"
+                      icon="bi-send-fill"
+                      [block]="true"
+                      [loading]="isSubmitting"
+                      loadingText="Sending message...">
+                    </app-button>
+                  </div>
+                </div>
+              </form>
+            }
+          </div>
+        </div>
+
+        <!-- Right: Open Contact Channels & FAQs -->
+        <div class="col-12 col-lg-5">
+          <div class="mb-5">
+            <span class="section-eyebrow">Direct Channels</span>
+            <h3 class="h5 fw-bold text-dark mb-3">Reach Our Specialists</h3>
+
+            <div class="d-flex flex-column">
+              @for (ch of contactChannels; track ch.title) {
+                <div class="channel-row py-3.5 d-flex align-items-start gap-3">
+                  <div class="contact-icon-box bg-emerald-subtle text-emerald flex-shrink-0">
+                    <i class="bi {{ ch.icon }}"></i>
+                  </div>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                      <h4 class="h6 fw-bold text-dark mb-0 small">{{ ch.title }}</h4>
+                      <span class="badge bg-emerald-subtle text-emerald rounded-pill extra-small px-2 py-0.5">
+                        {{ ch.badge }}
+                      </span>
+                    </div>
+                    <p class="extra-small text-muted mb-1.5">{{ ch.detail }}</p>
+                    <span class="small fw-semibold text-emerald text-break">{{ ch.contact }}</span>
+                  </div>
+                </div>
+              }
             </div>
           </div>
-        }
 
-        <!-- Mini FAQ Card -->
-        <div class="card border-0 shadow-sm rounded-4 mt-1">
-          <div class="card-body p-4">
+          <div>
             <div class="d-flex align-items-center gap-2 mb-3">
               <i class="bi bi-patch-question-fill text-emerald fs-5"></i>
-              <h3 class="h6 fw-bold text-dark mb-0">Frequently Asked Questions</h3>
+              <h3 class="h5 fw-bold text-dark mb-0">Frequently Asked Questions</h3>
             </div>
 
-            <div class="d-flex flex-column gap-3">
+            <div class="d-flex flex-column">
               @for (item of faqs; track item.q) {
-                <div class="p-3 rounded-3 bg-light-subtle border">
+                <div class="faq-row py-3">
                   <h4 class="small fw-bold text-dark mb-1">{{ item.q }}</h4>
-                  <p class="extra-small text-muted mb-0" style="line-height: 1.6;">{{ item.a }}</p>
+                  <p class="extra-small text-muted mb-0" style="line-height: 1.65;">{{ item.a }}</p>
                 </div>
               }
             </div>
           </div>
         </div>
+
       </div>
     </div>
-
-  </div>
+  </section>
 
 </div>

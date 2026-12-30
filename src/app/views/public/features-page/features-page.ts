@@ -25,24 +25,24 @@ export class FeaturesPage {
 
   categories: { key: 'all' | 'hr' | 'time-payroll' | 'projects'; label: string; icon: string }[] = [
     { key: 'all', label: 'All Capabilities', icon: 'bi-grid-fill' },
-    { key: 'hr', label: 'HR, Governance & Talent Hub', icon: 'bi-diagram-3-fill' },
+    { key: 'hr', label: 'HR, Governance & Docs', icon: 'bi-diagram-3-fill' },
     { key: 'time-payroll', label: 'Attendance, Leave & Payroll', icon: 'bi-cash-stack' },
     { key: 'projects', label: 'Projects, Tasks & Service Desk', icon: 'bi-kanban-fill' },
   ];
 
   modules: FeatureModuleItem[] = [
     {
-      id: 'recruitment',
+      id: 'document-studio',
       category: 'hr',
-      categoryLabel: 'Linked to Talent Hub',
-      title: 'Recruitment Management & Talent Hub Sync',
-      subtitle: 'Post job vacancies in Work-Sphere and sync them with Talent Hub for external candidate discovery and 4-phase evaluation.',
-      icon: 'bi-funnel-fill',
-      roles: ['HR Admin', 'TA Manager', 'Tech Lead'],
+      categoryLabel: 'HR & Governance',
+      title: 'Official Document Generator Studio',
+      subtitle: 'Generate branded, audit-ready PDF letters and payslips with live HTML preview and instant delivery to employee vaults.',
+      icon: 'bi-file-earmark-pdf-fill',
+      roles: ['HR Admin', 'Employee'],
       highlights: [
-        'Publishes Work-Sphere job openings to Talent Hub career portal',
-        '4-Phase pipeline (Assessment, Tech Round, HR/Manager Interview, Offer)',
-        'One-click conversion from hired Talent Hub candidate to Employee',
+        'Supports Offer, Appraisal, Promotion, Experience & Relieving letters',
+        'Multi-currency templates with real-time HTML preview before issuing',
+        'One-click publishing directly into each employee’s My Documents vault',
       ],
     },
     {
@@ -77,14 +77,14 @@ export class FeaturesPage {
       id: 'attendance',
       category: 'time-payroll',
       categoryLabel: 'Time & Payroll',
-      title: 'Smart Attendance & Presence',
-      subtitle: 'Real-time check-in/out with support for in-office, remote, and hybrid schedules.',
+      title: 'Biometric Attendance & Presence',
+      subtitle: 'Real-time check-in/out powered by local AI face recognition, liveness checks, and office/remote geofencing.',
       icon: 'bi-clock-history',
       roles: ['HR Admin', 'Employee'],
       highlights: [
-        'One-click daily attendance marking with timestamps',
-        'Live presence breakdown (Present, Remote, Late, Leave)',
-        'Monthly attendance sheets & exportable logs',
+        'Face-verified daily attendance marking with confidence scoring',
+        'Live presence breakdown (In-Office, Remote, Late, On Leave)',
+        'Monthly attendance sheets & exportable team logs',
       ],
     },
     {
@@ -105,14 +105,14 @@ export class FeaturesPage {
       id: 'payroll-docs',
       category: 'time-payroll',
       categoryLabel: 'Time & Payroll',
-      title: 'Payroll & Official Document Studio',
-      subtitle: 'Compile monthly salaries, issue itemized payslips, and generate verified HR letters.',
-      icon: 'bi-file-earmark-medical-fill',
+      title: 'Payroll & Compensation Engine',
+      subtitle: 'Compile monthly salaries, compute earnings & deductions, and deliver itemized payslips automatically.',
+      icon: 'bi-cash-coin',
       roles: ['HR Admin', 'Employee'],
       highlights: [
-        'Automated earnings, deductions, and net pay calculation',
-        'Formatted printable payslip & official letter templates',
-        'Self-service document vault for every employee',
+        'Automated earnings, LOP days, deductions, and net pay calculation',
+        'Downloadable itemized PDF payslips per pay cycle',
+        'Transparent self-service compensation history for every employee',
       ],
     },
     {
@@ -160,10 +160,10 @@ export class FeaturesPage {
   ];
 
   comparisonRows = [
-    { capability: 'External Career & Candidate Sync', legacy: 'Manual Resume Uploads', worksphere: 'Linked to Talent Hub (4-Phase ATS)' },
+    { capability: 'Attendance & Identity Verification', legacy: 'Manual Sheets & Shared PINs', worksphere: 'Local AI Face Recognition & Geofence' },
     { capability: 'Role-Based Automatic Workspace Routing', legacy: 'Manual URLs / Separate Apps', worksphere: 'Built-in JWT + RoleGuard' },
     { capability: 'Attendance to Payroll Sync', legacy: 'Manual CSV Exports', worksphere: 'Unified Real-Time Data Model' },
-    { capability: 'Official Letters & Payslip Generation', legacy: 'Word Templates & Mail Merge', worksphere: 'Instant In-App Document Components' },
+    { capability: 'Official Letters & Payslip Generation', legacy: 'Word Templates & Mail Merge', worksphere: 'Built-In PDF Document Generator Studio' },
   ];
 
   get filteredModules(): FeatureModuleItem[] {

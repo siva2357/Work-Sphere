@@ -14,7 +14,7 @@ export class LandingPage {
     { value: '99.9%', label: 'Platform Uptime', icon: 'bi-activity' },
     { value: '10+', label: 'Integrated Modules', icon: 'bi-grid-1x2-fill' },
     { value: '2-Tier', label: 'Role Portals (HR & Staff)', icon: 'bi-shield-lock-fill' },
-    { value: 'Talent Hub', label: 'Connected ATS Ecosystem', icon: 'bi-link-45deg' },
+    { value: 'AI + PDF', label: 'Biometrics & Doc Engine', icon: 'bi-cpu-fill' },
   ];
 
   corePillars = [
@@ -27,20 +27,20 @@ export class LandingPage {
       points: ['Multi-department structure', 'Level & designation mapping', 'Dynamic sidebar & permissions'],
     },
     {
-      icon: 'bi-funnel-fill',
-      badge: 'Linked to Talent Hub',
-      title: 'Recruitment & Talent Hub Sync',
+      icon: 'bi-people-fill',
+      badge: 'People & Onboarding',
+      title: 'Enterprise Employee Directory',
       description:
-        'Publish job openings from Work-Sphere directly to Talent Hub. Candidate applications sync back automatically into a 4-phase evaluation funnel.',
-      points: ['Work-Sphere ↔ Talent Hub job sync', '4-Phase technical & HR evaluation', 'One-click candidate-to-employee onboarding'],
+        'Centralize employee profiles, reporting structures, and department rosters with instant search, workspace status filters, and bulk CSV onboarding.',
+      points: ['Searchable personnel directory', 'Bulk CSV employee import', 'Reporting lines & team rosters'],
     },
     {
       icon: 'bi-calendar2-check-fill',
-      badge: 'Time & Presence',
-      title: 'Attendance & Leave Automation',
+      badge: 'Time & Biometrics',
+      title: 'Biometric Attendance & Leaves',
       description:
-        'Real-time check-in/out tracking across in-office and remote teams, paired with streamlined leave applications and instant manager approvals.',
-      points: ['Live attendance breakdown', 'Custom leave quotas & balances', 'One-click approval workflows'],
+        'Local AI face-recognition check-in with liveness verification and office/remote geofencing, paired with leave quotas and instant manager approvals.',
+      points: ['Face-ID & geofence punch-in', 'Custom leave quotas & balances', 'One-click approval workflows'],
     },
     {
       icon: 'bi-kanban-fill',
@@ -68,30 +68,30 @@ export class LandingPage {
     },
   ];
 
-  talentHubFlow = [
+  platformLifecycle = [
     {
-      phase: 'Step 1 · Work-Sphere HR',
-      title: 'Create & Publish Requisition',
-      detail: 'Engineering Leads & TA Managers open a vacancy in Work-Sphere and publish it to Talent Hub.',
-      icon: 'bi-briefcase-fill',
+      phase: 'Stage 1 · Structure',
+      title: 'Org Hierarchy & Directory',
+      detail: 'Configure departments, levels (L1–L10 & H1–H6), and onboard staff individually or via bulk CSV.',
+      icon: 'bi-diagram-3-fill',
     },
     {
-      phase: 'Step 2 · Talent Hub Portal',
-      title: 'Candidate Discovery & Apply',
-      detail: 'Candidates discover openings on Talent Hub and submit applications with resumes & portfolios.',
-      icon: 'bi-globe2',
+      phase: 'Stage 2 · Presence',
+      title: 'Biometric Attendance & Leaves',
+      detail: 'Employees check in via local face recognition & geofencing while managing hybrid schedules and leave requests.',
+      icon: 'bi-person-bounding-box',
     },
     {
-      phase: 'Step 3 · 4-Phase Funnel',
-      title: 'Joint Technical & HR Evaluation',
-      detail: 'Applications sync into Work-Sphere across Assessment, Technical Round, and Managerial + HR Interviews.',
+      phase: 'Stage 3 · Execution',
+      title: 'Projects, Tasks & Service Desk',
+      detail: 'Managers form project squads, assign prioritized tasks, and resolve internal IT and HR service tickets.',
       icon: 'bi-kanban-fill',
     },
     {
-      phase: 'Step 4 · Auto-Onboarding',
-      title: 'Offer Release & Employee Creation',
-      detail: 'Hired candidates are converted into active Work-Sphere employees with corporate credentials in one click.',
-      icon: 'bi-person-check-fill',
+      phase: 'Stage 4 · Rewards & Docs',
+      title: 'Payroll & PDF Document Studio',
+      detail: 'Run monthly payroll and issue verified payslips, offer, appraisal, and experience letters directly to staff vaults.',
+      icon: 'bi-file-earmark-pdf-fill',
     },
   ];
 
@@ -104,14 +104,14 @@ export class LandingPage {
     },
     {
       step: '02',
-      title: 'Hire via Talent Hub & Onboard Teams',
-      desc: 'Sync openings with Talent Hub, evaluate candidates across 4 phases, and onboard hires into project squads.',
+      title: 'Onboard Workforce & Form Squads',
+      desc: 'Add employees individually or via bulk CSV import, assign reporting managers, and organize project teams.',
       icon: 'bi-people-fill',
     },
     {
       step: '03',
       title: 'Automate Daily Operations',
-      desc: 'Track attendance, approve leaves and requests, run monthly payroll, and monitor live KPIs.',
+      desc: 'Track biometric attendance, approve leaves and requests, run monthly payroll, and generate official PDFs.',
       icon: 'bi-rocket-takeoff-fill',
     },
   ];

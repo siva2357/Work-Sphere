@@ -144,8 +144,8 @@ export const NAV_LINKS: NavLink[] = [
     module: 'Requests',
     section: 'Management',
     managementOnly: true,
-    maxLevel: 6,
-    allowedRoleCodes: ['EMP_ORG_ADMIN', 'EMP_DEPT_MANAGER', 'EMP_PROJECT_MANAGER', 'EMP_TEAM_LEAD', 'EMP_SUPER_ADMIN']
+    maxLevel: 8,
+    allowedRoleCodes: ['EMP_ORG_ADMIN', 'EMP_DEPT_MANAGER', 'EMP_PROJECT_MANAGER', 'EMP_TEAM_LEAD', 'EMP_SUPER_ADMIN', 'EMP_IT_ADMIN', 'EMP_SUPPORT_AGENT']
   },
 
   // 3. Employee Self-Service Workspace (Available to all L1 - L10 levels)

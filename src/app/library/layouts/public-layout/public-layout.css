@@ -1,17 +1,26 @@
 /* =========================================================
-   PUBLIC LAYOUT - MAIN WRAPPER
-   Ensures public page content clears the fixed 64px navbar
+   PUBLIC LAYOUT - FULL-BLEED PURE LIGHT SHELL
 ========================================================= */
 
-.public-main-content {
-    min-height: calc(100vh - 64px);
-    padding-top: calc(64px + 1.75rem) !important;
-    padding-bottom: 3.5rem !important;
+:host {
+  display: block;
+  width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
-@media (max-width: 767.98px) {
-    .public-main-content {
-        padding-top: calc(64px + 1.25rem) !important;
-        padding-bottom: 2.5rem !important;
-    }
+.public-shell {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+.public-main-content {
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  padding: 0;
+  margin: 0;
+  background-color: #ffffff;
 }

@@ -31,7 +31,7 @@ export class ContactUs {
   topicOptions = [
     { label: 'Enterprise Demo Request', value: 'Enterprise Demo Request' },
     { label: 'HR & Payroll Module Inquiry', value: 'HR & Payroll Module Inquiry' },
-    { label: 'Talent Hub Recruitment Sync Inquiry', value: 'Talent Hub Recruitment Sync Inquiry' },
+    { label: 'Biometric Attendance & Document Engine', value: 'Biometric Attendance & Document Engine' },
     { label: 'Workspace Onboarding & CSV Migration', value: 'Workspace Onboarding & Migration' },
     { label: 'Technical & RBAC Security Support', value: 'Technical & Security Support' },
   ];
@@ -70,8 +70,8 @@ export class ContactUs {
       a: 'Upon login, Work-Sphere inspects the authenticated user role and organizational hierarchy to automatically direct HR administrators to the HR Management Center and staff members to the Employee Workspace.',
     },
     {
-      q: 'How is Work-Sphere Recruitment linked to Talent Hub?',
-      a: 'Job openings created in Work-Sphere sync conceptually with Talent Hub so external candidate applications flow directly into Work-Sphere’s 4-Phase evaluation and onboarding pipeline.',
+      q: 'How does Work-Sphere verify employee attendance?',
+      a: 'Work-Sphere includes a standalone biometric check-in workflow with local AI face recognition, liveness verification, and office/remote geofencing—requiring no external third-party platforms.',
     },
     {
       q: 'Are payslips and official HR letters generated inside the platform?',
