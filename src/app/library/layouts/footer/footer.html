@@ -1,0 +1,73 @@
+<footer class="public-footer">
+  <div class="footer-glow-line"></div>
+  <div class="container px-3 px-md-4 py-5">
+    <div class="row g-4 justify-content-between">
+      <!-- Brand Column -->
+      <div class="col-12 col-lg-4">
+        <a routerLink="/" class="d-inline-flex align-items-center text-decoration-none mb-3">
+          <img src="/logo%202.png" alt="WorkSphere Logo" class="footer-logo">
+        </a>
+        <p class="text-muted small mb-3" style="max-width: 340px; line-height: 1.65;">
+          Work-Sphere 2.0 is a standalone enterprise workforce, HR operations, and organizational management platform.
+        </p>
+        <div class="footer-status-pill d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill">
+          <span class="footer-status-dot"></span>
+          <span class="extra-small fw-semibold text-emerald">Work-Sphere Core Operational</span>
+        </div>
+      </div>
+
+      <!-- Platform Links -->
+      <div class="col-6 col-md-3 col-lg-2">
+        <h6 class="fw-bold text-dark small text-uppercase letter-spacing-1 mb-3">Platform</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
+          <li><a routerLink="/" class="footer-link">Home</a></li>
+          <li><a routerLink="/features" class="footer-link">Features</a></li>
+          <li><a routerLink="/about" class="footer-link">About Us</a></li>
+          <li><a routerLink="/contact" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Modules -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <h6 class="fw-bold text-dark small text-uppercase letter-spacing-1 mb-3">Core Modules</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
+          <li><a routerLink="/features" class="footer-link">Employee Directory &amp; Teams</a></li>
+          <li><a routerLink="/features" class="footer-link">HR &amp; Org Hierarchy</a></li>
+          <li><a routerLink="/features" class="footer-link">Biometric Attendance &amp; Leaves</a></li>
+          <li><a routerLink="/features" class="footer-link">Payroll &amp; Document Studio</a></li>
+        </ul>
+      </div>
+
+      <!-- Portal Access -->
+      <div class="col-12 col-md-5 col-lg-3">
+        <h6 class="fw-bold text-dark small text-uppercase letter-spacing-1 mb-3">Workspace Access</h6>
+        <p class="text-muted extra-small mb-3">
+          Sign in with your corporate credentials to access your role-based HR or Employee portal.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <app-button
+            label="Sign In"
+            variant="emerald"
+            size="sm"
+            icon="bi-box-arrow-in-right"
+            route="/login">
+          </app-button>
+          <app-button
+            label="Create Workspace"
+            variant="outline-emerald"
+            size="sm"
+            route="/signup">
+          </app-button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom mt-4 mt-md-5 pt-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 text-center text-sm-start extra-small text-muted">
+      <span>&copy; {{ currentYear }} Work-Sphere Enterprise. All rights reserved.</span>
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 gap-sm-3">
+        <span><i class="bi bi-building-check text-emerald me-1"></i>100% Standalone Platform</span>
+        <span><i class="bi bi-shield-check text-emerald me-1"></i>RBAC &amp; JWT Secured</span>
+      </div>
+    </div>
+  </div>
+</footer>

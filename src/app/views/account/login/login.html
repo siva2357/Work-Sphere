@@ -1,0 +1,156 @@
+<div class="auth-split-page">
+
+  <!-- ====================================================================
+       LEFT 50%: FIT-TO-WINDOW CLEAN FORM PANEL (ZERO VERTICAL SCROLL)
+  ===================================================================== -->
+  <section class="auth-form-pane">
+    <!-- Subtle Top-Left Green Fluid Accent -->
+    <div class="pane-fluid-accent" aria-hidden="true">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="loginPaneAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.45" />
+            <stop offset="65%" stop-color="#ecfdf5" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L600,0 L600,55 C420,120 240,28 0,115 Z" fill="url(#loginPaneAccent)" />
+      </svg>
+    </div>
+
+    <!-- Top Brand Bar -->
+    <header class="auth-top-bar">
+      <a routerLink="/" class="auth-logo-link" aria-label="WorkSphere Home">
+        <img src="/logo%202.png" alt="WorkSphere Logo" class="auth-logo" />
+      </a>
+      <a routerLink="/" class="auth-back-link">
+        <i class="bi bi-arrow-left me-1"></i> Back to Home
+      </a>
+    </header>
+
+    <!-- Centered Open Form Area -->
+    <div class="auth-form-center">
+      <div class="auth-form-inner">
+        <span class="auth-eyebrow">Work-Sphere 2.0</span>
+        <h1 class="auth-heading fw-bold text-dark mb-1">Welcome back</h1>
+        <p class="text-muted small mb-3">
+          Sign in with your corporate credentials to access your role-based workspace.
+        </p>
+
+        @if (errorMessage) {
+          <div class="alert alert-danger d-flex align-items-center gap-2 py-2 px-3 rounded-3 mb-3 extra-small">
+            <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <form (ngSubmit)="onSubmit()">
+          <!-- Corporate Email -->
+          <div class="mb-2.5">
+            <label for="loginEmail" class="form-label fw-semibold text-dark extra-small mb-1">
+              Corporate Email Address
+            </label>
+            <div class="input-group auth-input-group">
+              <span class="input-group-text">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <input
+                id="loginEmail"
+                type="email"
+                name="email"
+                class="form-control"
+                placeholder="name@company.com"
+                [(ngModel)]="email"
+                required />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="loginPassword" class="form-label fw-semibold text-dark extra-small mb-0">
+                Password
+              </label>
+              <a routerLink="/forgot-password" class="text-emerald text-decoration-none extra-small fw-semibold">
+                Forgot password?
+              </a>
+            </div>
+            <div class="input-group auth-input-group">
+              <span class="input-group-text">
+                <i class="bi bi-shield-lock"></i>
+              </span>
+              <input
+                id="loginPassword"
+                [type]="showPassword ? 'text' : 'password'"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password"
+                [(ngModel)]="password"
+                required />
+              <button
+                type="button"
+                class="input-group-text auth-eye-btn"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                (click)="showPassword = !showPassword">
+                <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-emerald w-100 fw-semibold rounded-3 auth-submit-btn d-flex align-items-center justify-content-center gap-2"
+            [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              <span>Signing in...</span>
+            } @else {
+              <i class="bi bi-box-arrow-in-right"></i>
+              <span>Sign In to Workspace</span>
+            }
+          </button>
+        </form>
+
+        <div class="auth-switch-row text-center mt-3 pt-2.5">
+          <span class="extra-small text-muted">New to Work-Sphere?</span>
+          <a routerLink="/signup" class="extra-small fw-semibold text-emerald text-decoration-none ms-1">
+            Create a workspace
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Note -->
+    <footer class="auth-bottom-note extra-small text-muted">
+      <span>&copy; {{ currentYear }} Work-Sphere Enterprise</span>
+      <span><i class="bi bi-shield-check text-emerald me-1"></i>RBAC &amp; JWT Secured</span>
+    </footer>
+  </section>
+
+  <!-- ====================================================================
+       RIGHT 50%: FULL-BLEED PHOTOGRAPHIC IMAGE PANEL
+  ===================================================================== -->
+  <aside class="auth-visual-pane">
+    <img [src]="sideImageUrl" alt="Work-Sphere Modern Enterprise Office" class="auth-side-image" />
+
+    <div class="auth-visual-overlay">
+      <div class="auth-visual-caption">
+        <span class="caption-badge rounded-pill extra-small fw-bold px-3 py-1 mb-2.5 d-inline-block">
+          WORK-SPHERE 2.0
+        </span>
+        <h2 class="h4 fw-bold text-white mb-1.5">
+          One Login. Every Role &amp; Department Connected.
+        </h2>
+        <p class="extra-small text-white-75 mb-2.5" style="line-height: 1.6;">
+          Seamless role-based routing across HR governance, biometric attendance, payroll, official PDF documents, and project teams.
+        </p>
+        <div class="d-flex flex-wrap gap-3 extra-small fw-medium text-white">
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>Instant Role Routing</span>
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>Biometric Attendance</span>
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>Document Studio</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</div>

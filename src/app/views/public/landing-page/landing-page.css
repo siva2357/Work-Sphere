@@ -1,0 +1,481 @@
+/* ====================================================================
+   LANDING PAGE STYLES — FULL LIGHT THEME + MULTI-SHAPE FLUID WAVES
+===================================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.landing-page {
+  width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.text-slate-600 {
+  color: #475569;
+}
+
+.text-emerald-gradient {
+  background: linear-gradient(120deg, #059669 0%, #10b981 55%, #047857 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #059669;
+  margin-bottom: 0.75rem;
+}
+
+.section-heading {
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.section-block {
+  padding: 5.25rem 0;
+  background-color: #ffffff;
+}
+
+.section-border-top {
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Shared Multi-Section Fluid Wave Infrastructure */
+.wave-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-wave-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.section-foreground {
+  position: relative;
+  z-index: 2;
+}
+
+.fluid-svg {
+  position: absolute;
+  left: -6%;
+  bottom: 0;
+  width: 112%;
+  height: 100%;
+  will-change: transform;
+}
+
+.wave-drift-slow {
+  animation: waveDriftSlow 18s ease-in-out infinite alternate;
+}
+
+.wave-drift-rev {
+  animation: waveDriftReverse 14s ease-in-out infinite alternate;
+}
+
+.wave-drift-front {
+  animation: waveDriftFront 12s ease-in-out infinite alternate;
+}
+
+.wave-fade-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 70px;
+  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.wave-fade-bottom {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 95px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+}
+
+@keyframes waveDriftSlow {
+  0%   { transform: translate3d(-2%, 8px, 0) scaleY(1); }
+  50%  { transform: translate3d(1.5%, -8px, 0) scaleY(1.03); }
+  100% { transform: translate3d(3%, 4px, 0) scaleY(0.98); }
+}
+
+@keyframes waveDriftReverse {
+  0%   { transform: translate3d(2.5%, -6px, 0) scaleY(1.02); }
+  50%  { transform: translate3d(-1.5%, 8px, 0) scaleY(0.97); }
+  100% { transform: translate3d(-3%, -4px, 0) scaleY(1.03); }
+}
+
+@keyframes waveDriftFront {
+  0%   { transform: translate3d(-1.5%, 4px, 0); }
+  100% { transform: translate3d(2%, -6px, 0); }
+}
+
+@keyframes fluidOrbDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(45px, 28px, 0) scale(1.08); }
+}
+
+@keyframes fluidOrbDriftReverse {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-45px, -22px, 0) scale(1.08); }
+}
+
+/* ====================================================================
+   1. FULL-BLEED LIGHT HERO
+===================================================================== */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 7.5rem 0 5.5rem;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.fluid-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  will-change: transform;
+}
+
+.fluid-orb.orb-top-left {
+  width: 560px;
+  height: 520px;
+  top: -150px;
+  left: -130px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.32) 0%, rgba(167, 243, 208, 0.22) 50%, transparent 74%);
+  animation: fluidOrbDrift 14s ease-in-out infinite alternate;
+}
+
+.fluid-orb.orb-mid-right {
+  width: 640px;
+  height: 560px;
+  top: 40px;
+  right: -160px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(110, 231, 183, 0.2) 48%, transparent 74%);
+  animation: fluidOrbDriftReverse 16s ease-in-out infinite alternate;
+}
+
+.fluid-orb.orb-bottom-center {
+  width: 720px;
+  height: 360px;
+  bottom: -140px;
+  left: 25%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(209, 250, 229, 0.3) 55%, transparent 78%);
+}
+
+.hero-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.08);
+}
+
+.hero-title {
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.hero-subtitle {
+  color: #475569;
+  font-size: 1.04rem;
+  line-height: 1.75;
+  max-width: 540px;
+}
+
+.hero-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: hero-pulse 1.8s infinite;
+}
+
+@keyframes hero-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.hero-preview-shell {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), 0 4px 18px rgba(16, 185, 129, 0.08);
+}
+
+.preview-kpi,
+.preview-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+}
+
+.preview-activity-highlight {
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.26);
+}
+
+.window-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.preview-icon-box {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ====================================================================
+   2. OPEN METRICS BAND
+===================================================================== */
+.metrics-band {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.metric-item-border {
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.stat-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* ====================================================================
+   3. CLEAN FEATURE CARDS (KEPT ONLY WHERE NEEDED)
+===================================================================== */
+.feature-pillar-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.feature-pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.48);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+}
+
+.pillar-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.pillar-badge {
+  background: rgba(248, 250, 252, 0.95);
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.pillar-divider {
+  border-top: 1px solid #f1f5f9;
+}
+
+/* ====================================================================
+   4. OPEN LIFECYCLE FLOW
+===================================================================== */
+.standalone-chip {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.06);
+}
+
+.lifecycle-step {
+  padding-top: 1.25rem;
+  border-top: 2px solid rgba(16, 185, 129, 0.32);
+  transition: border-color 0.2s ease;
+}
+
+.lifecycle-step:hover {
+  border-top-color: #10b981;
+}
+
+/* ====================================================================
+   5. DUAL PORTAL OPEN SPLIT
+===================================================================== */
+.portal-column {
+  padding: 0.5rem 0;
+}
+
+.portal-column-hr {
+  padding-right: 1.5rem;
+  border-right: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+.portal-column-emp {
+  padding-left: 1.5rem;
+}
+
+.portal-item {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+/* ====================================================================
+   6. OPEN 3-STEP WORKFLOW
+===================================================================== */
+.workflow-step-open {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.step-numeral {
+  font-size: 2.5rem;
+  line-height: 1;
+  color: rgba(16, 185, 129, 0.32);
+  letter-spacing: -0.04em;
+}
+
+/* ====================================================================
+   7. BOTTOM CTA SECTION
+===================================================================== */
+.cta-section {
+  padding: 5.5rem 0;
+  background-color: #ffffff;
+}
+
+/* ====================================================================
+   RESPONSIVE ADJUSTMENTS
+===================================================================== */
+@media (max-width: 991.98px) {
+  .hero-section {
+    min-height: auto;
+    padding: 6.5rem 0 4rem;
+  }
+
+  .section-block,
+  .cta-section {
+    padding: 3.75rem 0;
+  }
+
+  .metric-item-border {
+    border-right: none;
+  }
+
+  .metric-item {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .metric-item-tablet-border {
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .portal-column-hr {
+    padding-right: 0;
+    padding-bottom: 2rem;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .portal-column-emp {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .fluid-orb.orb-top-left,
+  .fluid-orb.orb-mid-right,
+  .fluid-orb.orb-bottom-center {
+    width: 320px;
+    height: 280px;
+    filter: blur(70px);
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 6.2vw, 2.35rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.96rem;
+  }
+
+  .step-numeral {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-section {
+    padding: 5.5rem 0 3.25rem;
+  }
+
+  .section-block,
+  .cta-section {
+    padding: 3rem 0;
+  }
+
+  .metric-item-tablet-border {
+    border-right: none;
+  }
+
+  .metric-item-mobile-border {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .metric-item:not(.metric-item-mobile-border) {
+    border-bottom: none;
+  }
+
+  .hero-pill {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-drift-slow,
+  .wave-drift-rev,
+  .wave-drift-front,
+  .fluid-orb,
+  .hero-pulse-dot {
+    animation: none !important;
+  }
+}

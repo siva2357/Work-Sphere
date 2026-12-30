@@ -1,0 +1,279 @@
+<div class="my-leaves-container container-fluid py-4 px-3 px-md-4">
+
+    <!-- ====================================================================
+       1. PAGE HEADER WITH MONTH SELECTOR & "APPLY FOR LEAVE" BUTTON
+  ===================================================================== -->
+    <header
+        class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <h1 class="h5 fw-bold text-dark mb-0">My Leaves</h1>
+                <app-badge [label]="currentMonth" variant="soft-emerald" size="xs"></app-badge>
+            </div>
+            <p class="text-muted extra-small mb-0 mt-1">
+                Track your leave balances, applied requests, approval workflows, and leave history.
+            </p>
+        </div>
+
+        <!-- Right Controls: Month Selector Dropdown + Apply for Leave Action Button -->
+        <div class="d-flex align-items-center gap-2 flex-wrap ms-md-auto">
+            <div style="min-width: 165px;">
+                <app-input-field type="dropdown" name="monthSelector" icon="bi-calendar3" [showEmptyOption]="false"
+                    [options]="availableMonths" [(ngModel)]="currentMonth" (valueChange)="onMonthChange()">
+                </app-input-field>
+            </div>
+
+            <app-button label="Apply for Leave" variant="emerald" size="sm" icon="bi-plus-circle" route="/apply-leave">
+            </app-button>
+        </div>
+    </header>
+
+
+    <!-- ====================================================================
+       2. TOP 6 STAT CARDS (Reusable Shared Component)
+  ===================================================================== -->
+    <app-stat-cards [cards]="statCards" colClass="col-12 col-sm-6 col-md-4 col-xl-2"></app-stat-cards>
+
+
+    <!-- ====================================================================
+       ROOT-LEVEL CELL TEMPLATES FOR REUSABLE <app-table>
+  ===================================================================== -->
+    <ng-template #leaveTypeTpl let-row="row">
+        <span class="fw-semibold text-dark">{{ row.leaveType }}</span>
+    </ng-template>
+
+    <ng-template #fromDateTpl let-row="row">
+        <span class="text-dark fw-medium text-nowrap">{{ row.fromDate }}</span>
+    </ng-template>
+
+    <ng-template #toDateTpl let-row="row">
+        <span class="text-dark fw-medium text-nowrap">{{ row.toDate }}</span>
+    </ng-template>
+
+    <ng-template #daysTpl let-row="row">
+        <app-badge [label]="row.days + (row.days > 1 ? ' Days' : ' Day')" variant="light" size="xs">
+        </app-badge>
+    </ng-template>
+
+    <ng-template #reasonTpl let-row="row">
+        <span class="text-secondary text-start">{{ row.reason }}</span>
+    </ng-template>
+
+    <ng-template #appliedDateTpl let-row="row">
+        <span class="text-muted text-nowrap">{{ row.appliedDate }}</span>
+    </ng-template>
+
+    <ng-template #approvedByTpl let-row="row">
+        <span class="text-dark">{{ row.approvedBy }}</span>
+    </ng-template>
+
+    <ng-template #statusTpl let-row="row">
+        <app-badge [label]="row.status" [variant]="getStatusBadgeVariant(row.status)" size="xs" [dot]="true">
+        </app-badge>
+    </ng-template>
+
+
+    <!-- ====================================================================
+       3. MAIN SECTION: COL-9 (FULL LEAVES TABLE) + COL-3 (BALANCES & POLICIES)
+  ===================================================================== -->
+    <div class="row g-3 g-md-4">
+
+        <!-- ==================================================================
+         COL-LG-9: LEAVE APPLICATION HISTORY (<app-table> + <app-pagination>)
+    =================================================================== -->
+        <div class="col-12 col-lg-9">
+
+            <!-- Filter Toolbar Card -->
+            <section class="card border-0 shadow-sm rounded-4 mb-3">
+                <div class="card-body p-3 p-md-4">
+                    <div
+                        class="d-flex flex-column flex-xl-row align-items-xl-center justify-content-between gap-3 mb-3">
+                        <!-- Title & Subtitle -->
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            <div class="header-icon-box bg-emerald-subtle text-emerald">
+                                <i class="bi bi-card-checklist"></i>
+                            </div>
+                            <div>
+                                <h2 class="h6 fw-bold text-dark mb-0">Leave Application History</h2>
+                                <span class="extra-small text-muted">Complete records for {{ currentMonth }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Inputs & Apply / Reset Buttons -->
+                    <div class="row g-2 align-items-center pt-2 border-top">
+                        <div class="col-12 col-md-4 col-xl-4">
+                            <app-input-field type="search" name="leaveSearch"
+                                placeholder="Search leave type, reason, date, or approver..." [clearable]="true"
+                                [(ngModel)]="draftSearchTerm">
+                            </app-input-field>
+                        </div>
+
+                        <div class="col-6 col-md-3 col-xl-3">
+                            <app-input-field type="dropdown" name="leaveStatus" icon="bi-funnel"
+                                [showEmptyOption]="false" [options]="statusFilterOptions"
+                                [(ngModel)]="draftStatusFilter">
+                            </app-input-field>
+                        </div>
+
+                        <div class="col-6 col-md-3 col-xl-3">
+                            <app-input-field type="dropdown" name="leaveType" icon="bi-calendar2-week"
+                                [showEmptyOption]="false" [options]="typeFilterOptions" [(ngModel)]="draftTypeFilter">
+                            </app-input-field>
+                        </div>
+
+                        <div class="col-12 col-md-2 col-xl-2 d-flex align-items-center justify-content-end gap-2">
+                            <app-button label="Apply" variant="emerald" size="sm" icon="bi-funnel-fill"
+                                (clicked)="applyFilters()">
+                            </app-button>
+                            <app-button label="Reset" variant="outline-secondary" size="sm"
+                                icon="bi-arrow-counterclockwise" (clicked)="clearFilters()">
+                            </app-button>
+                        </div>
+                    </div>
+
+                    <!-- Active Filter Chips -->
+                    @if (activeFilterChips.length > 0) {
+                    <div class="d-flex align-items-center flex-wrap gap-2 pt-3 mt-3 border-top border-light-subtle">
+                        <span class="extra-small fw-semibold text-muted me-1">
+                            <i class="bi bi-sliders me-1 text-emerald"></i>Active Filters:
+                        </span>
+                        @for (chip of activeFilterChips; track chip.key) {
+                        <app-chip [label]="chip.label" [value]="chip.key" [icon]="chip.icon" variant="emerald" size="sm"
+                            [removable]="true" (removed)="removeFilterChip(chip.key)">
+                        </app-chip>
+                        }
+                    </div>
+                    }
+                </div>
+            </section>
+
+            <!-- Reusable <app-table> for Leave Application History -->
+            <div class="mb-3">
+                <app-table [columns]="tableColumns" [data]="paginatedLeaveRecords" [loading]="isLoadingLeaves"
+                    [emptyMessage]="'No leave applications found for ' + currentMonth + '.'">
+                </app-table>
+            </div>
+
+            <!-- Reusable <app-pagination> -->
+            @if (filteredLeaveRecords.length > 0) {
+            <section class="card border-0 shadow-sm rounded-4 p-3">
+                <app-pagination [currentPage]="effectiveCurrentPage" [pageSize]="pageSize"
+                    [pageSizeOptions]="[5, 10, 15, 25]" [totalItems]="filteredLeaveRecords.length"
+                    [showFirstLast]="true" (pageChange)="onPageChange($event)"
+                    (pageSizeChange)="onPageSizeChange($event)">
+                </app-pagination>
+            </section>
+            }
+
+        </div>
+
+
+        <!-- ==================================================================
+         COL-LG-3: LEAVE BALANCES WIDGET, UPCOMING HOLIDAYS & GUIDELINES
+    =================================================================== -->
+        <div class="col-12 col-lg-3">
+            <div class="d-flex flex-column gap-4">
+
+                <!-- A. LEAVE BALANCES WIDGET -->
+                <section class="card border-0 shadow-sm rounded-4 balance-card">
+                    <div
+                        class="card-header bg-white border-bottom p-3 d-flex align-items-center justify-content-between">
+                        <span class="fw-bold text-dark small">
+                            <i class="bi bi-pie-chart text-emerald me-1"></i> Leave Balances
+                        </span>
+                        <app-badge label="Available" variant="soft-emerald" size="xs"></app-badge>
+                    </div>
+
+                    <div class="card-body p-3">
+                        <div class="d-flex flex-column gap-3">
+                            @for (bal of leaveBalances; track bal.type) {
+                            <div class="balance-item">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="extra-small fw-semibold text-dark">{{ bal.type }}</span>
+                                    <span class="extra-small text-muted">
+                                        <strong class="text-dark">{{ bal.available }}</strong> / {{ bal.total }} Days
+                                    </span>
+                                </div>
+                                <div class="progress rounded-pill" style="height: 6px;">
+                                    <div class="progress-bar rounded-pill" [ngClass]="bal.colorClass"
+                                        [style.width.%]="(bal.available / bal.total) * 100"></div>
+                                </div>
+                            </div>
+                            }
+                        </div>
+
+                        <div class="mt-3 pt-3 border-top">
+                            <app-button label="Request New Leave" variant="outline-emerald" size="sm" icon="bi-send"
+                                [block]="true" route="/apply-leave">
+                            </app-button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- B. UPCOMING PUBLIC HOLIDAYS -->
+                <section class="card border-0 shadow-sm rounded-4 holidays-card">
+                    <div
+                        class="card-header bg-white border-bottom p-3 d-flex align-items-center justify-content-between">
+                        <span class="fw-bold text-dark small">
+                            <i class="bi bi-calendar-event text-emerald me-1"></i> Public Holidays
+                        </span>
+                        <span class="extra-small text-muted">{{ currentMonth }}</span>
+                    </div>
+
+                    <div class="card-body p-3">
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2.5">
+                            @for (holiday of upcomingHolidays; track holiday.name) {
+                            <li class="d-flex align-items-center justify-content-between pb-2 border-bottom"
+                                [class.opacity-50]="holiday.isPast">
+                                <div>
+                                    <span class="d-block fw-semibold text-dark extra-small">{{ holiday.name }}</span>
+                                    <span class="extra-small text-muted">{{ holiday.date }} &middot; {{ holiday.day
+                                        }}</span>
+                                </div>
+                                <app-badge [label]="holiday.isPast ? 'Passed' : 'Upcoming'"
+                                    [variant]="holiday.isPast ? 'light' : 'soft-emerald'" size="xs">
+                                </app-badge>
+                            </li>
+                            }
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- C. LEAVE POLICY GUIDELINES -->
+                <section class="card border-0 shadow-sm rounded-4 policy-card">
+                    <div class="card-body p-3">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <div class="policy-icon-box bg-emerald-subtle text-emerald">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="h6 fw-bold text-dark mb-0 small">Policy Guidelines</h3>
+                                <span class="extra-small text-muted">Rules &amp; Compliance</span>
+                            </div>
+                        </div>
+
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2 extra-small text-secondary mt-3">
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check2 text-emerald mt-0.5"></i>
+                                <span>Apply Casual Leaves at least <strong>2 days</strong> in advance.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check2 text-emerald mt-0.5"></i>
+                                <span>Sick Leaves exceeding <strong>2 consecutive days</strong> require medical
+                                    slip.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check2 text-emerald mt-0.5"></i>
+                                <span>Earned Leaves can be accumulated up to <strong>30 days</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

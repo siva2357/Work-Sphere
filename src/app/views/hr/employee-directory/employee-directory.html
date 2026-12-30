@@ -1,0 +1,732 @@
+<div class="employee-directory container-fluid py-4 px-3 px-md-4">
+
+  <!-- ====================================================================
+       1. HEADER BANNER & ACTIONS
+  ===================================================================== -->
+  <section class="page-header card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+    <div class="card-body p-3 p-md-4">
+      <div class="row align-items-center g-3">
+        <div class="col-12 col-md-7">
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="header-icon-box bg-emerald-subtle text-emerald rounded-4 d-flex align-items-center justify-content-center flex-shrink-0">
+              <i class="bi bi-people-fill fs-3"></i>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                <h1 class="h4 mb-0 fw-bold text-dark">Employee Directory</h1>
+                <app-badge [label]="employees.length + ' Staff Members'" variant="soft-emerald" size="xs">
+                </app-badge>
+                <app-badge [label]="activeCompanyCode" variant="light" size="xs">
+                </app-badge>
+              </div>
+              <p class="text-muted small mb-0">
+                Centralized workplace roster for {{ activeCompanyName || 'Company' }}. Search, view profiles, and manage
+                employee records.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-5 text-md-end d-flex align-items-center justify-content-md-end gap-2 flex-wrap">
+          <app-button label="Import CSV" variant="outline-primary" size="md" icon="bi-file-earmark-arrow-up"
+            title="Bulk import employees via CSV" (clicked)="openImportModal()">
+          </app-button>
+          <app-button label="Add New Employee" variant="emerald" size="md" icon="bi-person-plus-fill"
+            (clicked)="openAddEmployee()">
+          </app-button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       2. STAT SUMMARY CARDS (Reusable Shared Component)
+  ===================================================================== -->
+  <app-stat-cards [cards]="statCards"></app-stat-cards>
+
+
+  <!-- ====================================================================
+       3. SEARCH & FILTERS WITH APPLY, RESET & ACTIVE FILTER CHIPS
+  ===================================================================== -->
+  <section class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-3 p-md-4">
+      <div class="row align-items-center g-2.5">
+        <!-- Search Input -->
+        <div class="col-12 col-lg-4">
+          <app-input-field type="search" name="directorySearch"
+            placeholder="Search by name, ID, role, email, or manager..." [clearable]="true"
+            [(ngModel)]="draftSearchTerm">
+          </app-input-field>
+        </div>
+
+        <!-- Department Filter Dropdown -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <app-input-field type="dropdown" name="departmentFilter" icon="bi-diagram-3" [showEmptyOption]="false"
+            [options]="departmentFilterOptions" [(ngModel)]="draftDepartment">
+          </app-input-field>
+        </div>
+
+        <!-- Status Filter Dropdown -->
+        <div class="col-12 col-sm-6 col-lg-2">
+          <app-input-field type="dropdown" name="statusFilter" icon="bi-funnel" [showEmptyOption]="false"
+            [options]="statusFilterOptions" [(ngModel)]="draftStatus">
+          </app-input-field>
+        </div>
+
+        <!-- Apply & Reset Filter Action Buttons -->
+        <div class="col-12 col-lg-3 d-flex align-items-center justify-content-lg-end gap-2">
+          <app-button label="Apply" variant="emerald" size="sm" icon="bi-funnel-fill" (clicked)="applyFilters()">
+          </app-button>
+          <app-button label="Reset" variant="outline-secondary" size="sm" icon="bi-arrow-counterclockwise"
+            (clicked)="resetFilters()">
+          </app-button>
+        </div>
+      </div>
+
+      <!-- Active Filter Chips Row -->
+      @if (activeFilterChips.length > 0) {
+      <div class="d-flex align-items-center flex-wrap gap-2 pt-3 mt-3 border-top border-light-subtle">
+        <span class="extra-small fw-semibold text-muted me-1">
+          <i class="bi bi-sliders me-1 text-emerald"></i>Active Filters:
+        </span>
+        @for (chip of activeFilterChips; track chip.key) {
+        <app-chip [label]="chip.label" [value]="chip.key" [icon]="chip.icon" variant="emerald" size="sm"
+          [removable]="true" (removed)="removeFilterChip(chip.key)">
+        </app-chip>
+        }
+      </div>
+      }
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       CELL TEMPLATES FOR REUSABLE <app-table> (12 Columns)
+  ===================================================================== -->
+  <ng-template #profileImgTpl let-row="row">
+    <div class="d-flex align-items-center justify-content-center">
+      <img [src]="row.avatar" [alt]="row.name" class="rounded-circle object-fit-cover border shadow-2xs" width="38"
+        height="38">
+    </div>
+  </ng-template>
+
+  <ng-template #deptTpl let-row="row">
+    <app-badge [label]="row.department" variant="light" size="xs">
+    </app-badge>
+  </ng-template>
+
+  <ng-template #statusTpl let-row="row">
+    <app-badge [label]="row.status" [variant]="getStatusBadgeVariant(row.status)" size="xs" [dot]="true">
+    </app-badge>
+  </ng-template>
+
+  <ng-template #actionsTpl let-row="row">
+    <div class="dropdown">
+      <button type="button" class="btn-link" data-bs-toggle="dropdown" aria-expanded="false" title="Actions">
+        <i class="bi bi-three-dots-vertical"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center gap-2" (click)="viewProfile(row)">
+            <i class="bi bi-eye text-emerald"></i>
+            <span>View Profile</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center gap-2" (click)="openEditEmployee(row)">
+            <i class="bi bi-pencil-square text-primary"></i>
+            <span>Edit Employee</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </ng-template>
+
+
+  <!-- ====================================================================
+       4A. LARGE SCREENS (lg and up): REUSABLE <app-table> (Horizontal Free Scroll)
+  ===================================================================== -->
+  <div class="d-none d-lg-block mb-3">
+    <app-table [columns]="tableColumns" [data]="paginatedEmployees" [loading]="isLoadingDirectory"
+      emptyMessage="No employees match the current filter criteria.">
+    </app-table>
+  </div>
+
+
+  <!-- ====================================================================
+       4B. MEDIUM & SMALL SCREENS (below lg): REUSABLE <app-employee-card>
+  ===================================================================== -->
+  <div class="d-block d-lg-none mb-3">
+    <app-employee-card [employees]="paginatedEmployees" colClass="col-12 col-md-6" (viewProfile)="viewProfile($event)">
+    </app-employee-card>
+  </div>
+
+
+  <!-- ====================================================================
+       5. REUSABLE <app-pagination> (Shared by Table & Cards)
+  ===================================================================== -->
+  @if (filteredEmployees.length > 0) {
+  <section class="card border-0 shadow-sm rounded-4 p-3 p-md-3.5">
+    <app-pagination [currentPage]="effectiveCurrentPage" [pageSize]="pageSize" [totalItems]="filteredEmployees.length"
+      [showFirstLast]="true" (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+    </app-pagination>
+  </section>
+  }
+
+
+  <!-- ====================================================================
+       UNIFIED CREATE & EDIT EMPLOYEE FORM MODAL (Using <app-input-field> & <app-badge>)
+  ===================================================================== -->
+  @if (showAddEmployeeModal) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header border-bottom border-light-subtle px-4 py-3 bg-light">
+          <div class="d-flex align-items-center gap-2">
+            <div class="widget-icon-box bg-emerald-subtle text-emerald">
+              <i class="bi" [ngClass]="isEditMode ? 'bi-pencil-square' : 'bi-person-plus-fill'"></i>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2">
+                <h2 class="h6 mb-0 fw-bold text-dark">
+                  {{ isEditMode ? 'Edit Employee Profile' : 'Add New Employee' }}
+                </h2>
+                @if (isEditMode && editingEmployeeId) {
+                <app-badge [label]="editingEmployeeId" variant="soft-emerald" size="xs">
+                </app-badge>
+                }
+              </div>
+              <span class="extra-small text-muted">
+                {{ isEditMode ? 'Update personnel details, department placement, and role assignment' : 'Create
+                personnel profile & company directory listing' }}
+              </span>
+            </div>
+          </div>
+          <button type="button" class="btn-close" (click)="closeAddEmployee()"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <form (ngSubmit)="saveEmployee()">
+            <!-- Section 1: Personal & Contact Information (2-Column Grid) -->
+            <div class="p-3 rounded-3 bg-light-subtle border mb-3">
+              <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                <i class="bi bi-person-badge text-emerald"></i>
+                <span class="extra-small fw-bold text-uppercase text-muted letter-spacing-1">
+                  1. Personal &amp; Contact Information
+                </span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Full Name" type="text" name="empName" icon="bi-person"
+                    placeholder="e.g. Johnathan Doe" [required]="true" [validate]="true" [(ngModel)]="newEmployee.name">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Work Email" type="email" name="empEmail"
+                    placeholder="e.g. j.doe@worksphere.io" [required]="true" [validate]="true"
+                    [(ngModel)]="newEmployee.email">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Phone Number" type="tel" name="empPhone" placeholder="+91 98450 12345"
+                    [validate]="true" [(ngModel)]="newEmployee.phone">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Work Location" type="dropdown" name="empLocation" icon="bi-geo-alt"
+                    [showEmptyOption]="false" [options]="workLocationsList" [(ngModel)]="newEmployee.location">
+                  </app-input-field>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Department, Hierarchy Level & Reporting Line (2-Column Grid) -->
+            <div class="p-3 rounded-3 bg-light-subtle border mb-3">
+              <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                <i class="bi bi-diagram-3 text-emerald"></i>
+                <span class="extra-small fw-bold text-uppercase text-muted letter-spacing-1">
+                  2. Department, Hierarchy Level &amp; Reporting Line
+                </span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Department" type="dropdown" name="empDept" [required]="true"
+                    [showEmptyOption]="false" [options]="departmentFormOptions" [(ngModel)]="newEmployee.department"
+                    (valueChange)="onDepartmentChange($event)">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Organizational Level (L1 - L10)" type="dropdown" name="empLevel"
+                    [required]="true" [showEmptyOption]="false" [options]="levelFormOptions"
+                    [(ngModel)]="newEmployee.levelCode" (valueChange)="onLevelChange($event)">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Job Title (Position Title)" type="text" name="empJobTitle"
+                    placeholder="e.g. Senior Software Engineer / Lead QA Specialist" [(ngModel)]="newEmployee.jobTitle">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <app-input-field label="System Access Role (23 RBAC Roles)" type="dropdown" name="empSystemRole"
+                    [required]="true" [showEmptyOption]="false" [options]="roleFormOptions"
+                    [(ngModel)]="newEmployee.systemRole">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Employment Type" type="dropdown" name="empType" [showEmptyOption]="false"
+                    [options]="employmentTypeOptions" [(ngModel)]="newEmployee.type">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12">
+                  <app-input-field
+                    [label]="'Reporting Manager (Filtered by Seniority < ' + newEmployee.levelCode + ' & Department)'"
+                    type="dropdown" name="empManager" [required]="true" [showEmptyOption]="false"
+                    [options]="reportingManagerOptions" [(ngModel)]="newEmployee.manager">
+                  </app-input-field>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Status & Onboarding Date (2-Column Grid) -->
+            <div class="p-3 rounded-3 bg-light-subtle border">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Current Work Status" type="dropdown" name="empStatus"
+                    [showEmptyOption]="false" [options]="workStatusOptions" [(ngModel)]="newEmployee.status">
+                  </app-input-field>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <app-input-field label="Joining Date" type="date" name="empJoinDate"
+                    [(ngModel)]="newEmployee.joiningDate">
+                  </app-input-field>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+              <app-button label="Cancel" variant="light" size="md" (clicked)="closeAddEmployee()"></app-button>
+              <app-button [label]="isEditMode ? 'Update Employee Profile' : 'Save Employee'" type="submit"
+                variant="emerald" size="md" [icon]="isEditMode ? 'bi-check2-circle' : 'bi-check-lg'"
+                [disabled]="!newEmployee.name || !newEmployee.email">
+              </app-button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+
+  <!-- ====================================================================
+       BIG EXECUTIVE EMPLOYEE PROFILE MODAL (modal-xl)
+  ===================================================================== -->
+  @if (showProfileModal && selectedEmployee) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <!-- Modal Header -->
+        <div class="modal-header border-bottom px-4 py-3 bg-light d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <div class="widget-icon-box bg-emerald-subtle text-emerald">
+              <i class="bi bi-person-vcard-fill fs-5"></i>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <h2 class="h6 mb-0 fw-bold text-dark">Employee Executive Dossier</h2>
+                <app-badge [label]="selectedEmployee.id" variant="emerald" size="xs">
+                </app-badge>
+                <app-badge [label]="activeCompanyCode" variant="light" size="xs">
+                </app-badge>
+              </div>
+              <span class="extra-small text-muted">
+                Official personnel record, organizational placement, and contact credentials
+              </span>
+            </div>
+          </div>
+          <button type="button" class="btn-close" (click)="closeProfileModal()"></button>
+        </div>
+
+        <!-- Modal Body: Two-Column Executive Layout -->
+        <div class="modal-body p-4 bg-white">
+          <div class="row g-4">
+
+            <!-- Left Column: Identity Card & Direct Contact -->
+            <div class="col-12 col-lg-4">
+              <div class="card border rounded-4 bg-light-subtle h-100 shadow-2xs">
+                <div class="card-body p-4 d-flex flex-column justify-content-between text-center">
+                  <div>
+                    <!-- Large Avatar with Ring & Status Badge -->
+                    <div class="position-relative d-inline-block mb-3">
+                      <div class="p-1 rounded-circle bg-emerald-subtle border border-emerald d-inline-block">
+                        <img [src]="selectedEmployee.avatar" [alt]="selectedEmployee.name"
+                          class="rounded-circle object-fit-cover shadow-sm" width="104" height="104">
+                      </div>
+                      <div class="position-absolute bottom-0 end-0">
+                        <app-badge [label]="selectedEmployee.status"
+                          [variant]="getStatusBadgeVariant(selectedEmployee.status)" size="xs" [dot]="true">
+                        </app-badge>
+                      </div>
+                    </div>
+
+                    <h3 class="h5 fw-bold text-dark mb-1">{{ selectedEmployee.name }}</h3>
+                    <p class="small text-emerald fw-semibold mb-2">{{ selectedEmployee.role }}</p>
+
+                    <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap mb-4">
+                      <app-badge [label]="selectedEmployee.department" variant="soft-emerald" size="xs"
+                        icon="bi-building">
+                      </app-badge>
+                      <app-badge [label]="selectedEmployee.type || 'Full-time'" variant="light" size="xs">
+                      </app-badge>
+                    </div>
+
+                    <!-- Direct Contact Box -->
+                    <div class="p-3 rounded-3 bg-white border text-start mb-3">
+                      <span class="extra-small fw-bold text-uppercase text-muted letter-spacing-1 d-block mb-2">
+                        Direct Contact Channels
+                      </span>
+                      <div class="d-flex align-items-center gap-2 mb-2 small text-dark text-truncate">
+                        <i class="bi bi-envelope-fill text-emerald"></i>
+                        <span class="text-truncate" [title]="selectedEmployee.email">{{ selectedEmployee.email }}</span>
+                      </div>
+                      <div class="d-flex align-items-center gap-2 mb-2 small text-dark">
+                        <i class="bi bi-telephone-fill text-emerald"></i>
+                        <span>{{ selectedEmployee.phone || '+91 98450 12345' }}</span>
+                      </div>
+                      <div class="d-flex align-items-center gap-2 small text-dark">
+                        <i class="bi bi-geo-alt-fill text-emerald"></i>
+                        <span>{{ selectedEmployee.location }}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Quick Edit Action -->
+                  <div class="pt-2">
+                    <app-button class="w-100" label="Edit Employee Profile" variant="emerald" size="md"
+                      icon="bi-pencil-square" [block]="true" (clicked)="openEditEmployee(selectedEmployee)">
+                    </app-button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Organizational Placement & Employment Details -->
+            <div class="col-12 col-lg-8">
+              <div class="d-flex flex-column gap-4 h-100">
+
+                <!-- Section 1: Organizational Placement & Hierarchy -->
+                <div class="card border rounded-4 shadow-2xs">
+                  <div
+                    class="card-header bg-light border-bottom px-4 py-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                      <i class="bi bi-diagram-3-fill text-emerald"></i>
+                      <h4 class="h6 fw-bold text-dark mb-0">Organizational Placement & Hierarchy</h4>
+                    </div>
+                    <app-badge label="Verified Record" variant="soft-emerald" size="xs">
+                    </app-badge>
+                  </div>
+                  <div class="card-body p-4">
+                    <div class="row g-3">
+                      <div class="col-12 col-sm-6 col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                          <span class="extra-small text-muted text-uppercase fw-semibold d-block mb-1">Employee
+                            Code</span>
+                          <strong class="text-dark font-monospace fs-6">{{ selectedEmployee.id }}</strong>
+                        </div>
+                      </div>
+                      <div class="col-12 col-sm-6 col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                          <span class="extra-small text-muted text-uppercase fw-semibold d-block mb-1">Department</span>
+                          <strong class="text-dark small d-block">{{ selectedEmployee.department }}</strong>
+                        </div>
+                      </div>
+                      <div class="col-12 col-sm-6 col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                          <span class="extra-small text-muted text-uppercase fw-semibold d-block mb-1">Designation &
+                            Level</span>
+                          <strong class="text-dark small d-block">{{ selectedEmployee.role }}</strong>
+                        </div>
+                      </div>
+                      <div class="col-12 col-sm-6 col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                          <span class="extra-small text-muted text-uppercase fw-semibold d-block mb-1">Reporting
+                            Manager</span>
+                          <strong class="text-dark small d-block">
+                            <i class="bi bi-person-check text-emerald me-1"></i>{{ selectedEmployee.manager ||
+                            'Department Head' }}
+                          </strong>
+                        </div>
+                      </div>
+                      <div class="col-12 col-sm-6 col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                          <span class="extra-small text-muted text-uppercase fw-semibold d-block mb-1">Employment
+                            Type</span>
+                          <strong class="text-dark small d-block">{{ selectedEmployee.type }}</strong>
+                        </div>
+                      </div>
+                      <div class="col-12 col-sm-6 col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                          <span class="extra-small text-muted text-uppercase fw-semibold d-block mb-1">Joining
+                            Date</span>
+                          <strong class="text-dark small d-block">{{ selectedEmployee.joiningDate || 'Active Roster'
+                            }}</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 2: Workspace & System Access Governance -->
+                <div class="card border rounded-4 shadow-2xs flex-grow-1">
+                  <div
+                    class="card-header bg-light border-bottom px-4 py-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                      <i class="bi bi-shield-lock-fill text-emerald"></i>
+                      <h4 class="h6 fw-bold text-dark mb-0">Workspace & RBAC Governance</h4>
+                    </div>
+                    <app-badge [label]="activeCompanyName || activeCompanyCode" variant="light" size="xs">
+                    </app-badge>
+                  </div>
+                  <div class="card-body p-4">
+                    <div class="row g-3">
+                      <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-start gap-3 p-3 rounded-3 border bg-light-subtle">
+                          <div class="widget-icon-box bg-emerald-subtle text-emerald flex-shrink-0">
+                            <i class="bi bi-check2-all"></i>
+                          </div>
+                          <div>
+                            <h5 class="small fw-bold text-dark mb-1">Directory & RBAC Synced</h5>
+                            <p class="extra-small text-muted mb-0">
+                              Provisioned by Main HR under <strong>{{ activeCompanyCode }}</strong> with role-based
+                              permissions mapped to organizational level.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-start gap-3 p-3 rounded-3 border bg-light-subtle">
+                          <div class="widget-icon-box bg-primary-subtle text-primary flex-shrink-0">
+                            <i class="bi bi-laptop"></i>
+                          </div>
+                          <div>
+                            <h5 class="small fw-bold text-dark mb-1">Work Mode & Office Base</h5>
+                            <p class="extra-small text-muted mb-0">
+                              Primary station: <strong>{{ selectedEmployee.location }}</strong> ({{
+                              selectedEmployee.status }} status).
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-between">
+          <span class="extra-small text-muted">
+            Employee ID: <strong>{{ selectedEmployee.id }}</strong> • {{ selectedEmployee.email }}
+          </span>
+          <div class="d-flex gap-2">
+            <app-button label="Edit Profile" variant="outline-emerald" size="md" icon="bi-pencil-square"
+              (clicked)="openEditEmployee(selectedEmployee)">
+            </app-button>
+            <app-button label="Done" variant="emerald" size="md" (clicked)="closeProfileModal()">
+            </app-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+
+  <!-- ====================================================================
+       BULK CSV IMPORT MODAL
+  ===================================================================== -->
+  @if (showImportModal) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div
+          class="modal-header border-bottom border-light-subtle px-4 py-3 bg-light d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="widget-icon-box bg-primary-subtle text-primary">
+              <i class="bi bi-file-earmark-arrow-up-fill fs-5"></i>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2">
+                <h2 class="h6 mb-0 fw-bold text-dark">Bulk Import Employees (CSV)</h2>
+                <app-badge [label]="activeCompanyCode" variant="soft-primary" size="xs">
+                </app-badge>
+              </div>
+              <span class="extra-small text-muted">Upload CSV or load sample dataset with RBAC role codes to populate
+                directory</span>
+            </div>
+          </div>
+          <button type="button" class="btn-close" (click)="closeImportModal()"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <!-- Success Alert -->
+          @if (importSuccessMsg) {
+          <app-alert variant="emerald" [message]="importSuccessMsg" customClass="mb-3">
+          </app-alert>
+          }
+
+          <!-- Error Alert -->
+          @if (importErrors.length > 0) {
+          <app-alert variant="danger" title="Validation / Import Notice:" customClass="mb-3">
+            <ul class="mb-0 ps-3 extra-small mt-1">
+              @for (err of importErrors; track err) {
+              <li>{{ err }}</li>
+              }
+            </ul>
+          </app-alert>
+          }
+
+          <!-- Instructions & Action Bar -->
+          <div class="card bg-light-subtle border mb-4 rounded-3 p-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+              <div>
+                <span class="fw-bold small text-dark d-block mb-1">
+                  <i class="bi bi-info-circle-fill text-primary me-1"></i> Required CSV Format & Headers:
+                </span>
+                <code class="extra-small text-muted bg-white px-2 py-1 rounded border d-inline-block">
+                    FullName, Email, DepartmentCode, DesignationCode, RoleCode, EmploymentType, WorkLocation, Phone, InitialPassword, ManagerEmployeeCode
+                  </code>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <app-button label="Download Template" variant="outline-secondary" size="sm" icon="bi-download"
+                  (clicked)="downloadTemplateCsv()">
+                </app-button>
+                <app-button label="Load 100 Sample Employees" variant="outline-primary" size="sm"
+                  icon="bi-lightning-charge-fill" (clicked)="loadSample100Employees()">
+                </app-button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drag and Drop Dropzone -->
+          <div class="upload-dropzone border border-2 border-dashed rounded-4 p-4 text-center cursor-pointer mb-4"
+            (dragover)="onDragOver($event)" (drop)="onFileDropped($event)" (click)="fileInput.click()">
+            <input #fileInput type="file" accept=".csv" class="d-none" (change)="onFileSelected($event)">
+            <div class="mb-2">
+              <i class="bi bi-cloud-arrow-up text-primary fs-1"></i>
+            </div>
+            <p class="mb-1 fw-bold text-dark">
+              Drag & Drop your CSV file here, or <span class="text-primary text-decoration-underline">Browse</span>
+            </p>
+            <p class="text-muted extra-small mb-0">Supports standard UTF-8 encoded .csv files</p>
+            @if (importFileName) {
+            <div class="mt-2">
+              <app-badge [label]="importFileName" variant="primary" size="sm" icon="bi-file-earmark-check">
+              </app-badge>
+            </div>
+            }
+          </div>
+
+          <!-- Preview Table -->
+          @if (parsedImportEmployees.length > 0) {
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-bold text-dark">
+                Preview Rows Ready to Import ({{ parsedImportEmployees.length }} Records)
+              </span>
+              <app-badge label="Validated" variant="soft-success" size="xs">
+              </app-badge>
+            </div>
+
+            <div class="table-responsive border rounded-3 max-vh-40 overflow-auto">
+              <table class="table table-sm table-hover align-middle mb-0 extra-small">
+                <thead class="table-light text-muted sticky-top">
+                  <tr>
+                    <th>#</th>
+                    <th>Emp ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Dept</th>
+                    <th>Level</th>
+                    <th>Designation</th>
+                    <th>System Role</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (emp of parsedImportEmployees.slice(0, 15); track emp.email; let i = $index) {
+                  <tr>
+                    <td class="text-muted">{{ i + 1 }}</td>
+                    <td class="fw-bold text-dark">{{ emp.employeeCode || '-' }}</td>
+                    <td class="fw-semibold text-dark">{{ emp.fullName }}</td>
+                    <td>{{ emp.email }}</td>
+                    <td>
+                      <app-badge [label]="emp.departmentCode" variant="light" size="xs"></app-badge>
+                    </td>
+                    <td>
+                      <app-badge [label]="emp.levelCode || 'L8'" variant="soft-warning" size="xs"></app-badge>
+                    </td>
+                    <td class="text-dark">{{ emp.jobTitle || emp.designationCode }}</td>
+                    <td>
+                      <app-badge [label]="emp.roleCode" variant="soft-primary" size="xs"></app-badge>
+                    </td>
+                    <td>{{ emp.employmentType }}</td>
+                    <td class="text-muted">{{ emp.workLocation }}</td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            @if (parsedImportEmployees.length > 15) {
+            <div class="text-muted text-center extra-small mt-2">
+              ... and {{ parsedImportEmployees.length - 15 }} more records ready to be stored in the database.
+            </div>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-between">
+          <div class="text-muted extra-small">
+            @if (parsedImportEmployees.length > 0) {
+            <span class="fw-semibold text-dark">
+              {{ parsedImportEmployees.length }} employees queued for {{ activeCompanyCode }}
+            </span>
+            }
+          </div>
+          <div class="d-flex gap-2">
+            <app-button label="Cancel" variant="light" size="sm" (clicked)="closeImportModal()">
+            </app-button>
+            <app-button
+              [label]="'Confirm & Import ' + (parsedImportEmployees.length > 0 ? '(' + parsedImportEmployees.length + ')' : '')"
+              variant="emerald" size="sm" icon="bi-cloud-check-fill" [loading]="isUploading" loadingText="Importing..."
+              [disabled]="parsedImportEmployees.length === 0 || isUploading" (clicked)="submitBulkImport()">
+            </app-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+</div>

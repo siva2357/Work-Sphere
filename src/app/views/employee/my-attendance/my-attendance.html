@@ -1,0 +1,324 @@
+<div class="my-attendance-container container-fluid py-4 px-3 px-md-4">
+
+    <!-- ====================================================================
+       1. PAGE HEADER WITH MONTH SELECTOR & "MARK ATTENDANCE" BUTTON
+  ===================================================================== -->
+    <header
+        class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <h1 class="h5 fw-bold text-dark mb-0">My Attendance</h1>
+                <app-badge [label]="currentMonth" variant="soft-emerald" size="xs">
+                </app-badge>
+            </div>
+            <p class="text-muted extra-small mb-0 mt-1">
+                Track your monthly attendance, daily punch-in/out logs, shift compliance, and work hours.
+            </p>
+        </div>
+
+        <!-- Right Controls: Month Selector Dropdown + Mark Attendance Action Button -->
+        <div class="d-flex align-items-center gap-2 flex-wrap ms-md-auto">
+            <div style="min-width: 165px;">
+                <app-input-field type="dropdown" name="monthSelector" icon="bi-calendar3" [showEmptyOption]="false"
+                    [options]="availableMonths" [(ngModel)]="currentMonth" (valueChange)="onMonthChange()">
+                </app-input-field>
+            </div>
+
+            <app-button label="Mark Attendance" variant="emerald" size="sm" icon="bi-fingerprint"
+                route="/mark-attendance">
+            </app-button>
+        </div>
+    </header>
+
+
+    <!-- ====================================================================
+       2. TOP 4 STAT CARDS (Reusable Shared Component)
+  ===================================================================== -->
+    <app-stat-cards [cards]="statCards"></app-stat-cards>
+
+
+    <!-- ====================================================================
+       ROOT-LEVEL CELL TEMPLATES FOR REUSABLE <app-table>
+  ===================================================================== -->
+    <ng-template #dateTpl let-row="row">
+        <div class="text-start">
+            <div class="d-flex align-items-center gap-1.5">
+                <span class="fw-semibold text-dark">{{ row.date }}</span>
+                @if (row.dayNumber === 24) {
+                <app-badge label="Today" variant="soft-emerald" size="xs"></app-badge>
+                }
+            </div>
+            <span class="extra-small text-muted d-block">{{ row.dayName }}</span>
+        </div>
+    </ng-template>
+
+    <ng-template #loginTimeTpl let-row="row">
+        @if (row.loginTime !== '--:--') {
+        <span class="text-dark fw-semibold">
+            <i class="bi bi-box-arrow-in-right text-emerald me-1"></i>{{ row.loginTime }}
+        </span>
+        } @else {
+        <span class="text-muted">--:--</span>
+        }
+    </ng-template>
+
+    <ng-template #loginLocTpl let-row="row">
+        @if (row.loginLocation !== '--') {
+        <div class="d-inline-flex align-items-center gap-1 font-monospace extra-small">
+            <i class="bi bi-geo-alt text-emerald"></i>
+            <span>{{ row.loginLocation }}</span>
+        </div>
+        } @else {
+        <span class="text-muted font-monospace">--</span>
+        }
+    </ng-template>
+
+    <ng-template #logoutTimeTpl let-row="row">
+        @if (row.logoutTime !== '--:--') {
+        <span class="text-dark fw-semibold">
+            <i class="bi bi-box-arrow-right text-danger me-1"></i>{{ row.logoutTime }}
+        </span>
+        } @else {
+        <span class="text-muted">--:--</span>
+        }
+    </ng-template>
+
+    <ng-template #logoutLocTpl let-row="row">
+        @if (row.logoutLocation !== '--') {
+        <div class="d-inline-flex align-items-center gap-1 font-monospace extra-small">
+            <i class="bi bi-geo-alt text-danger"></i>
+            <span>{{ row.logoutLocation }}</span>
+        </div>
+        } @else {
+        <span class="text-muted font-monospace">--</span>
+        }
+    </ng-template>
+
+    <ng-template #hoursTpl let-row="row">
+        <strong [class.text-emerald]="row.remarks === 'Present'" [class.text-muted]="row.remarks !== 'Present'">
+            {{ row.hoursPresent }}
+        </strong>
+    </ng-template>
+
+    <ng-template #remarksTpl let-row="row">
+        <app-badge [label]="row.remarks" [variant]="getRemarksBadgeVariant(row.remarks)" size="xs" [dot]="true">
+        </app-badge>
+    </ng-template>
+
+
+    <!-- ====================================================================
+       3. MAIN SECTION: COL-9 (ATTENDANCE HISTORY TABLE) + COL-3 (CALENDAR)
+  ===================================================================== -->
+    <div class="row g-3 g-md-4">
+
+        <!-- ==================================================================
+         COL-LG-9: ATTENDANCE HISTORY (<app-table> + <app-pagination>)
+    =================================================================== -->
+        <div class="col-12 col-lg-9">
+            <!-- Filter Toolbar Card -->
+            <section class="card border-0 shadow-sm rounded-4 mb-3">
+                <div class="card-body p-3 p-md-4">
+                    <div class="d-flex flex-column flex-xl-row align-items-xl-center justify-content-between gap-3">
+                        <!-- Title & Subtitle -->
+                        <div class="d-flex align-items-center gap-2.5 flex-shrink-0">
+                            <div class="header-icon-box bg-emerald-subtle text-emerald">
+                                <i class="bi bi-table"></i>
+                            </div>
+                            <div>
+                                <h2 class="h6 fw-bold text-dark mb-0">Daily Punch Log &amp; Timesheet</h2>
+                                <span class="extra-small text-muted">Complete records for {{ currentMonth }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Filter Inputs & Apply / Reset Buttons -->
+                        <div class="row g-2 align-items-center flex-grow-1 justify-content-xl-end">
+                            <div class="col-12 col-sm-5 col-xl-4">
+                                <app-input-field type="search" name="attendanceSearch"
+                                    placeholder="Search date, day, or time..." [clearable]="true"
+                                    [(ngModel)]="draftSearchTerm">
+                                </app-input-field>
+                            </div>
+
+                            <div class="col-12 col-sm-4 col-xl-4">
+                                <app-input-field type="dropdown" name="attendanceStatus" icon="bi-funnel"
+                                    [showEmptyOption]="false" [options]="statusFilterOptions"
+                                    [(ngModel)]="draftStatusFilter">
+                                </app-input-field>
+                            </div>
+
+                            <div
+                                class="col-12 col-sm-3 col-xl-auto d-flex align-items-center justify-content-end gap-2">
+                                <app-button label="Apply" variant="emerald" size="sm" icon="bi-funnel-fill"
+                                    (clicked)="applyFilters()">
+                                </app-button>
+                                <app-button label="Reset" variant="outline-secondary" size="sm"
+                                    icon="bi-arrow-counterclockwise" (clicked)="clearFilters()">
+                                </app-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Filter Chips -->
+                    @if (activeFilterChips.length > 0) {
+                    <div class="d-flex align-items-center flex-wrap gap-2 pt-3 mt-3 border-top border-light-subtle">
+                        <span class="extra-small fw-semibold text-muted me-1">
+                            <i class="bi bi-sliders me-1 text-emerald"></i>Active Filters:
+                        </span>
+                        @for (chip of activeFilterChips; track chip.key) {
+                        <app-chip [label]="chip.label" [value]="chip.key" [icon]="chip.icon" variant="emerald" size="sm"
+                            [removable]="true" (removed)="removeFilterChip(chip.key)">
+                        </app-chip>
+                        }
+                    </div>
+                    }
+                </div>
+            </section>
+
+            <!-- Reusable <app-table> for Attendance History -->
+            <div class="mb-3">
+                <app-table [columns]="tableColumns" [data]="paginatedRecords" [loading]="isLoadingAttendance"
+                    emptyMessage="No attendance records match the current filter criteria.">
+                </app-table>
+            </div>
+
+            <!-- Reusable <app-pagination> -->
+            @if (filteredRecords.length > 0) {
+            <section class="card border-0 shadow-sm rounded-4 p-3">
+                <app-pagination [currentPage]="effectiveCurrentPage" [pageSize]="pageSize"
+                    [pageSizeOptions]="[7, 10, 15, 31]" [totalItems]="filteredRecords.length" [showFirstLast]="true"
+                    (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+                </app-pagination>
+            </section>
+            }
+        </div>
+
+
+        <!-- ==================================================================
+         COL-LG-3: CALENDAR & SHIFT SUMMARY WIDGET
+    =================================================================== -->
+        <div class="col-12 col-lg-3">
+
+            <!-- A. MONTHLY CALENDAR CARD -->
+            <section class="card border-0 shadow-sm rounded-4 mb-4 calendar-widget-card">
+                <div class="card-header bg-white border-bottom p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="fw-bold text-dark small">
+                            <i class="bi bi-calendar3 text-emerald me-1"></i> {{ currentMonth }}
+                        </span>
+                        <app-badge label="31 Days" variant="soft-emerald" size="xs"></app-badge>
+                    </div>
+                </div>
+
+                <div class="card-body p-3">
+
+                    <!-- Day Names Header -->
+                    <div class="calendar-grid-header text-center mb-2">
+                        @for (dayName of weekDays; track dayName) {
+                        <div class="cal-header-cell extra-small text-muted fw-bold">
+                            {{ dayName }}
+                        </div>
+                        }
+                    </div>
+
+                    <!-- Calendar Days Grid -->
+                    <div class="calendar-grid">
+                        @for (calDay of calendarDays; track $index) {
+                        <div class="cal-day-cell text-center" [class.cal-empty]="!calDay"
+                            [class.cal-today]="calDay?.isToday" [class.cal-selected]="calDay?.isSelected"
+                            [class.cal-present]="calDay?.status === 'present'"
+                            [class.cal-leave]="calDay?.status === 'leave'"
+                            [class.cal-weekend]="calDay?.status === 'weekend'"
+                            [class.cal-holiday]="calDay?.status === 'holiday'"
+                            [class.cal-future]="calDay?.status === 'future'" (click)="selectDay(calDay)"
+                            [title]="calDay ? calDay.dateStr + ' - ' + calDay.status : ''">
+
+                            @if (calDay) {
+                            <span class="cal-date-number">{{ calDay.day }}</span>
+                            @if (calDay.status === 'present') {
+                            <span class="status-dot dot-present"></span>
+                            }
+                            @if (calDay.status === 'absent') {
+                            <span class="status-dot dot-absent"></span>
+                            }
+                            @if (calDay.status === 'leave') {
+                            <span class="status-dot dot-leave"></span>
+                            }
+                            @if (calDay.status === 'holiday') {
+                            <span class="status-dot dot-holiday"></span>
+                            }
+                            }
+                        </div>
+                        }
+                    </div>
+
+                    <!-- Calendar Legend -->
+                    <div class="calendar-legend pt-3 mt-3 border-top d-flex flex-wrap gap-2 justify-content-between">
+                        <div class="d-flex align-items-center gap-1 extra-small text-muted">
+                            <span class="legend-dot bg-emerald"></span> Present
+                        </div>
+                        <div class="d-flex align-items-center gap-1 extra-small text-muted">
+                            <span class="legend-dot bg-danger"></span> Absent
+                        </div>
+                        <div class="d-flex align-items-center gap-1 extra-small text-muted">
+                            <span class="legend-dot bg-warning"></span> Leave
+                        </div>
+                        <div class="d-flex align-items-center gap-1 extra-small text-muted">
+                            <span class="legend-dot bg-info"></span> Holiday
+                        </div>
+                        <div class="d-flex align-items-center gap-1 extra-small text-muted">
+                            <span class="legend-dot bg-secondary-subtle"></span> Weekend
+                        </div>
+                    </div>
+
+                    <div class="mt-2 text-center">
+                        <span class="extra-small text-secondary fst-italic">
+                            * Click any date to filter the log table
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- B. SHIFT TIMING & REGULARIZATION CARD -->
+            <section class="card border-0 shadow-sm rounded-4 shift-info-card">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="shift-icon-box bg-emerald-subtle text-emerald">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-0 small">Shift Guidelines</h3>
+                            <span class="extra-small text-muted">IT Dept General Shift</span>
+                        </div>
+                    </div>
+
+                    <ul class="list-unstyled mb-3 d-flex flex-column gap-2 extra-small text-secondary">
+                        <li class="d-flex justify-content-between border-bottom pb-1">
+                            <span>Shift Timing:</span>
+                            <span class="fw-semibold text-dark">09:00 AM &ndash; 06:00 PM</span>
+                        </li>
+                        <li class="d-flex justify-content-between border-bottom pb-1">
+                            <span>Grace Period:</span>
+                            <span class="fw-semibold text-dark">15 mins (up to 09:15)</span>
+                        </li>
+                        <li class="d-flex justify-content-between border-bottom pb-1">
+                            <span>Minimum Hours:</span>
+                            <span class="fw-semibold text-dark">8.5 hrs / day</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span>Lunch Break:</span>
+                            <span class="fw-semibold text-dark">01:00 PM &ndash; 02:00 PM</span>
+                        </li>
+                    </ul>
+
+                    <app-button label="Request Regularization" variant="outline-emerald" size="sm"
+                        icon="bi-pencil-square" [block]="true" route="/my-requests">
+                    </app-button>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+</div>

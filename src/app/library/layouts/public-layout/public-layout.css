@@ -1,0 +1,26 @@
+/* =========================================================
+   PUBLIC LAYOUT - FULL-BLEED PURE LIGHT SHELL
+========================================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.public-shell {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+.public-main-content {
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  padding: 0;
+  margin: 0;
+  background-color: #ffffff;
+}

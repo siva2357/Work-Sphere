@@ -1,0 +1,269 @@
+<div class="features-page">
+
+  <!-- ====================================================================
+       1. HERO — SWEEPING DUAL-LAYER EMERALD FLUID WAVE
+  ===================================================================== -->
+  <section class="page-hero wave-section">
+    <div class="section-wave-bg" aria-hidden="true">
+      <div class="fluid-orb orb-left"></div>
+      <div class="fluid-orb orb-right"></div>
+
+      <svg class="fluid-svg wave-drift-slow" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fpHeroFill1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.52" />
+            <stop offset="50%" stop-color="#34d399" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0.12" />
+          </linearGradient>
+          <linearGradient id="fpHeroStroke1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0" />
+            <stop offset="35%" stop-color="#10b981" stop-opacity="0.48" />
+            <stop offset="70%" stop-color="#059669" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M-60,250 C240,140 520,330 820,210 C1100,100 1280,245 1500,165 L1500,420 L-60,420 Z" fill="url(#fpHeroFill1)" />
+        <path d="M-60,250 C240,140 520,330 820,210 C1100,100 1280,245 1500,165" fill="none" stroke="url(#fpHeroStroke1)" stroke-width="2" />
+      </svg>
+
+      <svg class="fluid-svg wave-drift-rev" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fpHeroFill2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.42" />
+            <stop offset="60%" stop-color="#d1fae5" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M-60,320 C290,220 560,370 880,275 C1150,190 1320,315 1500,250 L1500,420 L-60,420 Z" fill="url(#fpHeroFill2)" />
+      </svg>
+
+      <div class="wave-fade-bottom"></div>
+    </div>
+
+    <div class="container px-3 px-md-4 section-foreground text-center">
+      <span class="section-eyebrow">Platform Capabilities</span>
+      <h1 class="page-hero-title fw-bold text-dark mb-3 mx-auto" style="max-width: 760px;">
+        Purpose-Built Modules for <span class="text-emerald">Modern Enterprises</span>
+      </h1>
+      <p class="text-muted mx-auto mb-4" style="max-width: 640px; font-size: 1.02rem; line-height: 1.7;">
+        Explore how Work-Sphere 2.0 combines HR governance, biometric attendance, payroll automation, PDF document generation, and agile project execution into one cohesive experience.
+      </p>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2 pt-1">
+        @for (cat of categories; track cat.key) {
+          <button
+            type="button"
+            class="btn filter-pill rounded-pill px-3.5 py-2 small fw-semibold d-inline-flex align-items-center gap-2"
+            [class.active]="selectedCategory === cat.key"
+            (click)="setCategory(cat.key)">
+            <i class="bi {{ cat.icon }}"></i>
+            <span>{{ cat.label }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       2. MODULE GRID — CASCADING DIAGONAL FLUID RIBBON WAVE
+  ===================================================================== -->
+  <section class="section-block wave-section">
+    <div class="section-wave-bg" aria-hidden="true">
+      <svg class="fluid-svg wave-drift-rev" viewBox="0 0 1440 960" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fpGridFill1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.48" />
+            <stop offset="50%" stop-color="#6ee7b7" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ecfdf5" stop-opacity="0.35" />
+          </linearGradient>
+          <linearGradient id="fpGridFill2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.26" />
+            <stop offset="55%" stop-color="#d1fae5" stop-opacity="0.4" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Wide diagonal fluid cascade sweeping upper-left to mid-right -->
+        <path d="M-80,120 C240,10 540,290 910,190 C1190,115 1350,240 1520,175 L1520,455 C1220,540 940,380 610,470 C290,560 110,400 -80,475 Z" fill="url(#fpGridFill1)" />
+        <!-- Lower inverse fluid swell -->
+        <path d="M-80,760 C270,630 570,840 930,705 C1200,605 1370,715 1520,660 L1520,960 L-80,960 Z" fill="url(#fpGridFill2)" />
+        <path d="M-80,485 C310,360 660,575 1030,445 C1250,365 1390,460 1520,410" fill="none" stroke="#10b981" stroke-opacity="0.3" stroke-width="1.8" />
+      </svg>
+      <div class="wave-fade-top"></div>
+      <div class="wave-fade-bottom"></div>
+    </div>
+
+    <div class="container px-3 px-md-4 section-foreground">
+      <div class="row g-4">
+        @for (mod of filteredModules; track mod.id) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="module-card rounded-4 h-100 p-3 p-sm-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <div class="module-icon-box">
+                    <i class="bi {{ mod.icon }}"></i>
+                  </div>
+                  <span class="badge bg-emerald-subtle text-emerald rounded-pill extra-small px-2.5 py-1 fw-semibold">
+                    {{ mod.categoryLabel }}
+                  </span>
+                </div>
+
+                <h2 class="h5 fw-bold text-dark mb-2">{{ mod.title }}</h2>
+                <p class="text-muted small mb-3" style="line-height: 1.65;">
+                  {{ mod.subtitle }}
+                </p>
+
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-4">
+                  @for (point of mod.highlights; track point) {
+                    <li class="extra-small text-dark d-flex align-items-start gap-2">
+                      <i class="bi bi-check-circle-fill text-emerald mt-0.5 flex-shrink-0"></i>
+                      <span>{{ point }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <div class="pt-3 module-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span class="extra-small text-muted">Available in:</span>
+                <div class="d-flex flex-wrap gap-1.5">
+                  @for (role of mod.roles; track role) {
+                    <span class="badge bg-light text-secondary border rounded-pill extra-small px-2 py-0.5">
+                      {{ role }}
+                    </span>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       3. COMPARISON TABLE — INVERTED TOP-CANOPY HANGING FLUID WAVE
+  ===================================================================== -->
+  <section class="section-block section-border-top wave-section">
+    <div class="section-wave-bg" aria-hidden="true">
+      <svg class="fluid-svg wave-drift-slow" viewBox="0 0 1440 460" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fpCompCanopy" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.55" />
+            <stop offset="55%" stop-color="#a7f3d0" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Inverted top-draping organic canopy wave -->
+        <path d="M-60,0 L1500,0 L1500,185 C1210,295 960,115 650,230 C350,340 160,180 -60,255 Z" fill="url(#fpCompCanopy)" />
+        <path d="M-60,255 C160,180 350,340 650,230 C960,115 1210,295 1500,185" fill="none" stroke="#10b981" stroke-opacity="0.32" stroke-width="1.8" />
+      </svg>
+      <div class="wave-fade-bottom"></div>
+    </div>
+
+    <div class="container px-3 px-md-4 section-foreground">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
+        <div>
+          <span class="section-eyebrow">Why Upgrade</span>
+          <h3 class="h3 fw-bold text-dark mb-0">Work-Sphere 2.0 vs. Fragmented Legacy Tools</h3>
+        </div>
+        <span class="extra-small text-muted">Single-database consistency across all workflows</span>
+      </div>
+
+      <!-- Desktop / Tablet Comparison Table -->
+      <div class="table-responsive comparison-wrap d-none d-md-block">
+        <table class="table align-middle mb-0">
+          <thead class="extra-small text-uppercase text-muted letter-spacing-1">
+            <tr>
+              <th class="py-3 ps-0">Enterprise Capability</th>
+              <th class="py-3">Disconnected Point Solutions</th>
+              <th class="py-3 pe-0 text-emerald">Work-Sphere 2.0 Unified Platform</th>
+            </tr>
+          </thead>
+          <tbody class="small">
+            @for (row of comparisonRows; track row.capability) {
+              <tr>
+                <td class="py-3.5 ps-0 fw-semibold text-dark">{{ row.capability }}</td>
+                <td class="py-3.5 text-muted">
+                  <i class="bi bi-x-circle text-danger me-1.5"></i>{{ row.legacy }}
+                </td>
+                <td class="py-3.5 pe-0 fw-semibold text-dark">
+                  <span class="d-inline-flex align-items-center gap-1.5 px-2.5 py-1 rounded-pill bg-emerald-subtle text-emerald extra-small">
+                    <i class="bi bi-check-circle-fill"></i> {{ row.worksphere }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Stacked Comparison List (Zero Horizontal Scroll) -->
+      <div class="d-md-none mobile-comparison-list">
+        @for (row of comparisonRows; track row.capability) {
+          <div class="mobile-comparison-row py-3">
+            <div class="small fw-bold text-dark mb-2">{{ row.capability }}</div>
+            <div class="d-flex flex-column gap-1.5">
+              <div class="extra-small text-muted d-flex align-items-start gap-1.5">
+                <i class="bi bi-x-circle text-danger mt-0.5 flex-shrink-0"></i>
+                <span><strong class="text-dark">Legacy:</strong> {{ row.legacy }}</span>
+              </div>
+              <div class="extra-small text-emerald fw-semibold d-flex align-items-start gap-1.5">
+                <i class="bi bi-check-circle-fill mt-0.5 flex-shrink-0"></i>
+                <span><strong>Work-Sphere 2.0:</strong> {{ row.worksphere }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       4. BOTTOM CTA — TWIN-CREST RISING FLUID WAVE
+  ===================================================================== -->
+  <section class="cta-section section-border-top wave-section">
+    <div class="section-wave-bg" aria-hidden="true">
+      <svg class="fluid-svg wave-drift-front" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fpCtaWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.45" />
+            <stop offset="50%" stop-color="#a7f3d0" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.28" />
+          </linearGradient>
+        </defs>
+        <path d="M-60,210 C210,85 450,245 730,130 C1020,15 1250,190 1500,115 L1500,320 L-60,320 Z" fill="url(#fpCtaWave1)" />
+        <path d="M-60,210 C210,85 450,245 730,130 C1020,15 1250,190 1500,115" fill="none" stroke="#10b981" stroke-opacity="0.42" stroke-width="2" />
+      </svg>
+      <div class="wave-fade-top"></div>
+    </div>
+
+    <div class="container px-3 px-md-4 section-foreground">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-8">
+          <span class="section-eyebrow">Interactive Portals</span>
+          <h3 class="h2 fw-bold text-dark mb-2">Experience Every Module Live</h3>
+          <p class="text-muted small mb-0" style="max-width: 600px; line-height: 1.7;">
+            Log in with an HR Administrator or Employee account to explore interactive dashboards, biometric attendance, document generators, and task boards.
+          </p>
+        </div>
+        <div class="col-12 col-lg-4 text-lg-end">
+          <div class="d-flex flex-wrap justify-content-lg-end gap-3">
+            <app-button
+              label="Sign In Now"
+              variant="emerald"
+              size="lg"
+              icon="bi-box-arrow-in-right"
+              route="/login">
+            </app-button>
+            <app-button
+              label="Request Demo"
+              variant="outline-emerald"
+              size="lg"
+              route="/contact">
+            </app-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
