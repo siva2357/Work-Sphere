@@ -1,52 +1,64 @@
-<div class="login-page-wrapper min-vh-100 d-flex align-items-center justify-content-center p-3 p-md-4">
-  <div class="login-card shadow-lg border-0 rounded-4 overflow-hidden bg-white w-100" style="max-width: 920px;">
-    <div class="row g-0">
-      <!-- Left Column: Enterprise Branding -->
-      <div class="col-lg-5 login-brand-panel p-4 p-md-5 d-flex flex-column justify-content-between text-white">
-        <div>
-          <div class="d-flex align-items-center gap-2 mb-4">
-            <span class="badge bg-white text-emerald fw-bold px-3 py-2 rounded-pill">WORK-SPHERE 2.0</span>
-          </div>
-          <h2 class="fw-bold mb-3">Enterprise Workforce & HR Platform</h2>
-          <p class="text-white-50 mb-4" style="font-size: 14px; line-height: 1.6;">
-            Sign in with your corporate email and password. The system automatically identifies your organization, department, and role hierarchy to route you to your workspace.
-          </p>
-        </div>
+<div class="auth-split-page">
 
-        <div class="mt-4 pt-3 border-top border-light border-opacity-25 d-flex justify-content-between align-items-center" style="font-size: 12px;">
-          <span>Work-Sphere Enterprise</span>
-          <a routerLink="/" class="text-white text-decoration-underline">Back to Home</a>
-        </div>
-      </div>
+  <!-- ====================================================================
+       LEFT 50%: FIT-TO-WINDOW CLEAN FORM PANEL (ZERO VERTICAL SCROLL)
+  ===================================================================== -->
+  <section class="auth-form-pane">
+    <!-- Subtle Top-Left Green Fluid Accent -->
+    <div class="pane-fluid-accent" aria-hidden="true">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="loginPaneAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.45" />
+            <stop offset="65%" stop-color="#ecfdf5" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L600,0 L600,55 C420,120 240,28 0,115 Z" fill="url(#loginPaneAccent)" />
+      </svg>
+    </div>
 
-      <!-- Right Column: Email & Password Login Form -->
-      <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
-        <div class="mb-4">
-          <h3 class="fw-bold text-dark mb-1">Sign in to your account</h3>
-          <p class="text-muted mb-0" style="font-size: 14px;">
-            Enter your corporate email and password to continue.
-          </p>
-        </div>
+    <!-- Top Brand Bar -->
+    <header class="auth-top-bar">
+      <a routerLink="/" class="auth-logo-link" aria-label="WorkSphere Home">
+        <img src="/logo%202.png" alt="WorkSphere Logo" class="auth-logo" />
+      </a>
+      <a routerLink="/" class="auth-back-link">
+        <i class="bi bi-arrow-left me-1"></i> Back to Home
+      </a>
+    </header>
+
+    <!-- Centered Open Form Area -->
+    <div class="auth-form-center">
+      <div class="auth-form-inner">
+        <span class="auth-eyebrow">Work-Sphere 2.0</span>
+        <h1 class="auth-heading fw-bold text-dark mb-1">Welcome back</h1>
+        <p class="text-muted small mb-3">
+          Sign in with your corporate credentials to access your role-based workspace.
+        </p>
 
         @if (errorMessage) {
-          <div class="alert alert-danger d-flex align-items-center gap-2 py-2 px-3 rounded-3 mb-3" style="font-size: 13px;">
-            <i class="bi bi-exclamation-triangle-fill"></i>
+          <div class="alert alert-danger d-flex align-items-center gap-2 py-2 px-3 rounded-3 mb-3 extra-small">
+            <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
             <span>{{ errorMessage }}</span>
           </div>
         }
 
         <form (ngSubmit)="onSubmit()">
-          <!-- Email -->
-          <div class="mb-3">
-            <label class="form-label fw-semibold text-secondary small mb-1">Corporate Email Address</label>
-            <div class="input-group">
-              <span class="input-group-text bg-light border-end-0 text-secondary">
+          <!-- Corporate Email -->
+          <div class="mb-2.5">
+            <label for="loginEmail" class="form-label fw-semibold text-dark extra-small mb-1">
+              Corporate Email Address
+            </label>
+            <div class="input-group auth-input-group">
+              <span class="input-group-text">
                 <i class="bi bi-envelope"></i>
               </span>
               <input
+                id="loginEmail"
                 type="email"
                 name="email"
-                class="form-control form-control-lg fs-6 border-start-0"
+                class="form-control"
                 placeholder="name@company.com"
                 [(ngModel)]="email"
                 required />
@@ -54,27 +66,31 @@
           </div>
 
           <!-- Password -->
-          <div class="mb-4">
+          <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
-              <label class="form-label fw-semibold text-secondary small mb-0">Password</label>
-              <a routerLink="/forgot-password" class="text-emerald text-decoration-none small fw-semibold">
+              <label for="loginPassword" class="form-label fw-semibold text-dark extra-small mb-0">
+                Password
+              </label>
+              <a routerLink="/forgot-password" class="text-emerald text-decoration-none extra-small fw-semibold">
                 Forgot password?
               </a>
             </div>
-            <div class="input-group">
-              <span class="input-group-text bg-light border-end-0 text-secondary">
+            <div class="input-group auth-input-group">
+              <span class="input-group-text">
                 <i class="bi bi-shield-lock"></i>
               </span>
               <input
+                id="loginPassword"
                 [type]="showPassword ? 'text' : 'password'"
                 name="password"
-                class="form-control form-control-lg fs-6 border-start-0 border-end-0"
+                class="form-control"
                 placeholder="Enter your password"
                 [(ngModel)]="password"
                 required />
               <button
                 type="button"
-                class="input-group-text bg-light border-start-0 text-secondary"
+                class="input-group-text auth-eye-btn"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
                 (click)="showPassword = !showPassword">
                 <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
               </button>
@@ -83,18 +99,58 @@
 
           <button
             type="submit"
-            class="btn btn-emerald btn-lg w-100 fw-semibold rounded-3 py-2 d-flex align-items-center justify-content-center gap-2"
+            class="btn btn-emerald w-100 fw-semibold rounded-3 auth-submit-btn d-flex align-items-center justify-content-center gap-2"
             [disabled]="isSubmitting">
             @if (isSubmitting) {
               <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
               <span>Signing in...</span>
             } @else {
               <i class="bi bi-box-arrow-in-right"></i>
-              <span>Sign In</span>
+              <span>Sign In to Workspace</span>
             }
           </button>
         </form>
+
+        <div class="auth-switch-row text-center mt-3 pt-2.5">
+          <span class="extra-small text-muted">New to Work-Sphere?</span>
+          <a routerLink="/signup" class="extra-small fw-semibold text-emerald text-decoration-none ms-1">
+            Create a workspace
+          </a>
+        </div>
       </div>
     </div>
-  </div>
+
+    <!-- Bottom Legal Note -->
+    <footer class="auth-bottom-note extra-small text-muted">
+      <span>&copy; {{ currentYear }} Work-Sphere Enterprise</span>
+      <span><i class="bi bi-shield-check text-emerald me-1"></i>RBAC &amp; JWT Secured</span>
+    </footer>
+  </section>
+
+  <!-- ====================================================================
+       RIGHT 50%: FULL-BLEED PHOTOGRAPHIC IMAGE PANEL
+  ===================================================================== -->
+  <aside class="auth-visual-pane">
+    <img [src]="sideImageUrl" alt="Work-Sphere Modern Enterprise Office" class="auth-side-image" />
+
+    <div class="auth-visual-overlay">
+      <div class="auth-visual-caption">
+        <span class="caption-badge rounded-pill extra-small fw-bold px-3 py-1 mb-2.5 d-inline-block">
+          WORK-SPHERE 2.0
+        </span>
+        <h2 class="h4 fw-bold text-white mb-1.5">
+          One Login. Every Role &amp; Department Connected.
+        </h2>
+        <p class="extra-small text-white-75 mb-2.5" style="line-height: 1.6;">
+          Seamless role-based routing across HR governance, biometric attendance, payroll, official PDF documents, and project teams.
+        </p>
+        <div class="d-flex flex-wrap gap-3 extra-small fw-medium text-white">
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>Instant Role Routing</span>
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>Biometric Attendance</span>
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>Document Studio</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
 </div>

@@ -15,6 +15,10 @@ export class Login {
   private authService = inject(AuthService);
   private router = inject(Router);
 
+  // Swap this path anytime to display your own custom image on the right 50% split
+  readonly sideImageUrl = '/auth-login-image.jpg';
+  readonly currentYear = new Date().getFullYear();
+
   email: string = '';
   password: string = '';
   showPassword: boolean = false;

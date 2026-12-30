@@ -1,1 +1,233 @@
-<p>sign-up works!</p>
+<div class="auth-split-page">
+
+  <!-- ====================================================================
+       LEFT 50%: FULL-BLEED PHOTOGRAPHIC IMAGE PANEL
+  ===================================================================== -->
+  <aside class="auth-visual-pane">
+    <img [src]="sideImageUrl" alt="Work-Sphere Enterprise Team Collaboration" class="auth-side-image" />
+
+    <div class="auth-visual-overlay">
+      <div class="auth-visual-caption">
+        <span class="caption-badge rounded-pill extra-small fw-bold px-3 py-1 mb-2.5 d-inline-block">
+          GET STARTED WITH WORK-SPHERE 2.0
+        </span>
+        <h2 class="h4 fw-bold text-white mb-1.5">
+          Launch Your Standalone Enterprise Workspace in Minutes.
+        </h2>
+        <p class="extra-small text-white-75 mb-2.5" style="line-height: 1.6;">
+          Configure departments and role hierarchies, onboard teams via bulk CSV, and automate payroll, attendance, and PDF documents.
+        </p>
+        <div class="d-flex flex-wrap gap-3 extra-small fw-medium text-white">
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>HR &amp; Staff Portals</span>
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>Bulk CSV Onboarding</span>
+          <span><i class="bi bi-check-circle-fill text-emerald-light me-1"></i>100% Standalone</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       RIGHT 50%: FIT-TO-WINDOW CLEAN FORM PANEL (ZERO VERTICAL SCROLL)
+  ===================================================================== -->
+  <section class="auth-form-pane">
+    <!-- Subtle Top-Right Green Fluid Accent -->
+    <div class="pane-fluid-accent" aria-hidden="true">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="signupPaneAccent" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.45" />
+            <stop offset="65%" stop-color="#ecfdf5" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L600,0 L600,115 C360,28 180,120 0,55 Z" fill="url(#signupPaneAccent)" />
+      </svg>
+    </div>
+
+    <!-- Top Brand Bar -->
+    <header class="auth-top-bar">
+      <a routerLink="/" class="auth-logo-link" aria-label="WorkSphere Home">
+        <img src="/logo%202.png" alt="WorkSphere Logo" class="auth-logo" />
+      </a>
+      <a routerLink="/" class="auth-back-link">
+        <i class="bi bi-arrow-left me-1"></i> Back to Home
+      </a>
+    </header>
+
+    <!-- Centered Open Sign-Up Form -->
+    <div class="auth-form-center">
+      <div class="auth-form-inner">
+        <span class="auth-eyebrow">Create Workspace</span>
+        <h1 class="auth-heading fw-bold text-dark mb-1">Create your account</h1>
+        <p class="text-muted small mb-3">
+          Register your organization and administrator details to launch Work-Sphere.
+        </p>
+
+        @if (submittedSuccess) {
+          <div class="p-4 rounded-4 bg-emerald-subtle border border-success border-opacity-25 text-center my-2">
+            <div class="signup-success-icon bg-emerald text-white mx-auto mb-3">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-1">Workspace Request Submitted!</h2>
+            <p class="small text-muted mb-3">
+              Welcome, <strong>{{ form.fullName }}</strong>. Your workspace setup for
+              <strong>{{ form.companyName }}</strong> has been prepared for <strong>{{ form.email }}</strong>.
+            </p>
+            <a routerLink="/login" class="btn btn-emerald px-4 rounded-3 fw-semibold">
+              Proceed to Sign In <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        } @else {
+          @if (errorMessage) {
+            <div class="alert alert-danger d-flex align-items-center gap-2 py-2 px-3 rounded-3 mb-2.5 extra-small">
+              <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+              <span>{{ errorMessage }}</span>
+            </div>
+          }
+
+          <form (ngSubmit)="onSubmit()">
+            <div class="row g-2.5">
+              <!-- Full Name -->
+              <div class="col-12 col-sm-6">
+                <label for="signupName" class="form-label fw-semibold text-dark extra-small mb-1">Full Name</label>
+                <div class="input-group auth-input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input
+                    id="signupName"
+                    type="text"
+                    name="fullName"
+                    class="form-control"
+                    placeholder="e.g. Ananya Verma"
+                    [(ngModel)]="form.fullName"
+                    required />
+                </div>
+              </div>
+
+              <!-- Organization Name -->
+              <div class="col-12 col-sm-6">
+                <label for="signupOrg" class="form-label fw-semibold text-dark extra-small mb-1">Organization Name</label>
+                <div class="input-group auth-input-group">
+                  <span class="input-group-text"><i class="bi bi-building"></i></span>
+                  <input
+                    id="signupOrg"
+                    type="text"
+                    name="companyName"
+                    class="form-control"
+                    placeholder="Acme Corp"
+                    [(ngModel)]="form.companyName"
+                    required />
+                </div>
+              </div>
+
+              <!-- Corporate Email -->
+              <div class="col-12 col-sm-7">
+                <label for="signupEmail" class="form-label fw-semibold text-dark extra-small mb-1">Corporate Email</label>
+                <div class="input-group auth-input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input
+                    id="signupEmail"
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="admin@company.com"
+                    [(ngModel)]="form.email"
+                    required />
+                </div>
+              </div>
+
+              <!-- Workforce Size -->
+              <div class="col-12 col-sm-5">
+                <label for="signupSize" class="form-label fw-semibold text-dark extra-small mb-1">Team Size</label>
+                <div class="input-group auth-input-group">
+                  <span class="input-group-text"><i class="bi bi-people"></i></span>
+                  <select id="signupSize" name="teamSize" class="form-select" [(ngModel)]="form.teamSize">
+                    <option value="1-50">1 – 50</option>
+                    <option value="50-250">50 – 250</option>
+                    <option value="250-1000">250 – 1,000</option>
+                    <option value="1000+">1,000+</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="col-12 col-sm-6">
+                <label for="signupPassword" class="form-label fw-semibold text-dark extra-small mb-1">Password</label>
+                <div class="input-group auth-input-group">
+                  <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                  <input
+                    id="signupPassword"
+                    [type]="showPassword ? 'text' : 'password'"
+                    name="password"
+                    class="form-control"
+                    placeholder="Min. 8 characters"
+                    [(ngModel)]="form.password"
+                    required />
+                  <button
+                    type="button"
+                    class="input-group-text auth-eye-btn"
+                    [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                    (click)="showPassword = !showPassword">
+                    <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="col-12 col-sm-6">
+                <label for="signupConfirmPassword" class="form-label fw-semibold text-dark extra-small mb-1">Confirm Password</label>
+                <div class="input-group auth-input-group">
+                  <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                  <input
+                    id="signupConfirmPassword"
+                    [type]="showConfirmPassword ? 'text' : 'password'"
+                    name="confirmPassword"
+                    class="form-control"
+                    placeholder="Re-enter password"
+                    [(ngModel)]="form.confirmPassword"
+                    required />
+                  <button
+                    type="button"
+                    class="input-group-text auth-eye-btn"
+                    [attr.aria-label]="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'"
+                    (click)="showConfirmPassword = !showConfirmPassword">
+                    <i class="bi" [ngClass]="showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="col-12 pt-2">
+                <button
+                  type="submit"
+                  class="btn btn-emerald w-100 fw-semibold rounded-3 auth-submit-btn d-flex align-items-center justify-content-center gap-2"
+                  [disabled]="isSubmitting">
+                  @if (isSubmitting) {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span>Creating workspace...</span>
+                  } @else {
+                    <i class="bi bi-person-plus-fill"></i>
+                    <span>Create Workspace Account</span>
+                  }
+                </button>
+              </div>
+            </div>
+          </form>
+        }
+
+        <div class="auth-switch-row text-center mt-3 pt-2.5">
+          <span class="extra-small text-muted">Already have a Work-Sphere account?</span>
+          <a routerLink="/login" class="extra-small fw-semibold text-emerald text-decoration-none ms-1">
+            Sign in
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Note -->
+    <footer class="auth-bottom-note extra-small text-muted">
+      <span>&copy; {{ currentYear }} Work-Sphere Enterprise</span>
+      <span><i class="bi bi-building-check text-emerald me-1"></i>100% Standalone Platform</span>
+    </footer>
+  </section>
+
+</div>
